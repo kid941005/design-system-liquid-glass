@@ -2,6 +2,8 @@
 
 用本技能 design-system-liquid-glass 的 `assets/tokens.css` 与 `assets/components.css` 构建的 dark-first 响应式落地页示例。背景是 aurora 光斑 + 网格，玻璃组件叠在彩色背景上，真折射/镜面/色散能直接看出来。
 
+> 交互演示站（可拖动折射透镜、实时调参、滚动联动 Dock）见 [`lab/README.md`](lab/README.md)。
+
 ## 打开方式
 - 直接双击 index.html；或在本目录起静态服务器：
   ```bash

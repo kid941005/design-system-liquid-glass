@@ -1,13 +1,13 @@
 # Liquid Glass 设计系统（Design Skill for AI Coding Agents）
 
-一套**可直接落地**的 iOS 液态玻璃（Liquid Glass / glassmorphism）Web 设计系统，打包为 Agent Skill 格式，供 Claude Code、Codex、Cursor 等 AI 编码助手在「美化界面 / 液态玻璃 / 出设计规范」任务中直接调用；同时附带静态与 React 两套可运行示例。
+一套**可直接落地**的 iOS 液态玻璃（Liquid Glass / glassmorphism）Web 设计系统，打包为 Agent Skill 格式，供 Claude Code、Codex、Cursor 等 AI 编码助手在「美化界面 / 液态玻璃 / 出设计规范」任务中直接调用；同时附带静态落地页、交互演示站与 React 三套可运行示例。
 
 ## 特性
 - **设计规范 token 化**：配色 / 字号 / 字重 / 间距 / 栅格 / 圆角 / 边框 / 阴影 / 动效曲线全部为 CSS 变量。
 - **玻璃效果分层**：`@supports` 降级（不支持 backdrop-filter 时退半透明纯色）；进阶「真折射」用 SVG `feTurbulence + feDisplacementMap` 扭曲背后画面，非单纯模糊。
 - **Dock 液态玻璃**：`.dock` 统一为液态玻璃 + goo 水滴融合（每图标水珠、选中水珠、指针水珠），支持真折射与降级；React 组件与原生示例行为一致。
 - **组件代码**：React（顶部含 "use client"）实现 Button / Input / Card / Switch / SegmentedControl / Modal / Toast / Tabs / Dock；另附 Vue / 原生替换说明。
-- **两套 Demo**：静态落地页（零依赖，dark-first Aurora，含真折射 Dock）+ React + Vite + framer-motion 交互版（真实折射 + 水滴融合 Dock）。
+- **三套 Demo**：静态落地页（零依赖，dark-first Aurora，含真折射 Dock）+ **Glass Lab 交互演示站**（可拖动折射透镜、实时调参、滚动联动 Dock）+ React + Vite + framer-motion 交互版（真实折射 + 水滴融合 Dock）。
 - **资源清单**：references/resources.md 汇总经核查许可证的开源 UI 库 / 模板 / design skill，标注许可证与「待核实」项。
 
 ## 目录结构
@@ -23,9 +23,10 @@ design-system-liquid-glass/
 │  ├─ tokens.css                # 亮/暗色 token、--dur-* / --ease-*
 │  ├─ components.css            # .glass/.btn/.field/.card/.switch/.seg/.overlay.modal/.toast/.tabs/.dock + @supports 降级
 │  └─ ui.tsx                    # React 组件源码（19 个导出）
-├─ examples/                    # 静态落地页 demo（HTML/CSS/JS，开箱即看）
-│  ├─ index.html / landing.css / landing.js / README.md
-│  └─ _preview-desktop.png / _preview-mobile.png
+├─ examples/                    # 静态 demo（HTML/CSS/JS，开箱即看）
+│  ├─ index.html / landing.css / landing.js / README.md   # Aura 落地页
+│  ├─ lab/                      # Glass Lab 交互演示站（透镜/调参/Dock）
+│  └─ skill-smoke/              # 最小强玻璃样板 + gallery 审计页
 └─ examples-react/              # React + Vite + framer-motion 交互 demo
    ├─ index.html / package.json / vite.config.js
    ├─ src/
@@ -62,6 +63,7 @@ Vue / 原生栈：按 `references/design-spec.md` 末节把 CSS 变量与组件�
 ```bash
 # 静态版：直接打开，或起个静态服务器
 cd examples && python -m http.server 8080     # 浏览器访问 http://localhost:8080
+# Glass Lab: http://localhost:8080/lab/index.html
 
 # React 交互版
 cd examples-react
@@ -86,6 +88,15 @@ npm run preview    # http://localhost:4173
 - **Dock**：桌面端固定底部，向下滚动自动下滑隐藏、向上滚/回顶部再出现；<=980px 隐藏，避免遮挡正文。5 个渐变 icon + goo 水滴 + 指针水珠。
 - **组件修正**：暗色下 `.field__control` 改为暗玻璃底，`.seg__indicator` / `.tabs__indicator` 改半透明白，解决白底白字；`.price--hot` 允许 badge 溢出不被裁切。
 - 细节与断点见 `examples/README.md`。
+
+## 交互演示站（Glass Lab）
+`examples/lab/index.html` 是一个零依赖、能点能滚的完整演示站，专门用来体验这套玻璃与 Dock：
+- **可拖动折射透镜**：Hero 右侧 136px 圆形透镜，指针移动时实时改变 `left/top`，玻璃内部用 `url(#lg-distort)` 真折射，背景高频彩条随透镜弯折。
+- **实时调参 Playground**：blur / saturation / opacity / radius / brightness 五个滑杆 + 4 个 tint 色板，右侧玻璃预览与 CSS 片段同步更新，可一键复制/重置。
+- **可点组件台**：Buttons / Input / Toggles（折射与色散开关直接改 `:root --lg-refract`）/ Tabs（指示器滑动）/ Toast / Modal（焦点陷阱、Esc、邮箱校验）/ Segmented / Switch。
+- **滚动联动 Dock**：5 项固定底部 Dock，滚动时高亮当前 section（`--dock-active-x` 平滑跟手），hover 有指针水珠与 goo 融合，点击平滑滚动。
+- **主题与响应式**：右上角切换 light/dark（写入 localStorage），支持 `?theme=light` 截图；1100/980/640/390 断点，移动端单列且无横向溢出。
+- 细节见 `examples/lab/README.md`。
 
 ## 浏览器兼容与降级
 - 支持 `backdrop-filter`（Chrome / Edge / Safari 16+）：启用玻璃模糊 / 折射。

@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#05070d" />
+  <meta name="description" content="Glass Lab — Liquid Glass 3.0 交互演示：真折射、镜面高光、边缘色散与可调玻璃 Dock。" />
+  <title>Glass Lab — 液态玻璃交互演示</title>
+  <link rel="stylesheet" href="../../assets/tokens.css" />
+  <link rel="stylesheet" href="../../assets/components.css" />
+  <link rel="stylesheet" href="./lab.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#components">跳到组件区</a>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="lg-distort" x="-25%" y="-25%" width="150%" height="150%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="7" result="turb"/>
+        <feGaussianBlur in="turb" stdDeviation="2.2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+        <feColorMatrix in="disp" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+        <feOffset in="r" dx="1.2" dy="0" result="r2"/>
+        <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+        <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+        <feOffset in="b" dx="-1.2" dy="0" result="b2"/>
+        <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="b2" mode="screen"/>
+      </filter>
+      <filter id="lg-distort-soft" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="5" result="turb"/>
+        <feGaussianBlur in="turb" stdDeviation="1.4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="lg-distort-nodisp" x="-25%" y="-25%" width="150%" height="150%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="7" result="turb"/>
+        <feGaussianBlur in="turb" stdDeviation="2.2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="dock-goo" x="-30%" y="-60%" width="160%" height="220%" colorInterpolationFilters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo"/>
+        <feGaussianBlur in="goo" stdDeviation="0.6"/>
+      </filter>
+    </defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 10.2V20h13v-9.8"/><path d="M9.5 20v-5.2h5V20"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.4" height="6.4" rx="1.6"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.6"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.6"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1.6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2.2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5"/><path d="M12 7.7v.1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9.2 20.4c-4.3 1.2-4.3-2.2-6-2.7M15.2 21.5v-3.1c0-.9.1-1.4-.5-2 2.5-.3 5.1-1.2 5.1-5.5a4.3 4.3 0 0 0-1.2-3 4 4 0 0 0-.1-3s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C7.3 4.6 6.3 4.9 6.3 4.9a4 4 0 0 0-.1 3 4.3 4.3 0 0 0-1.2 3c0 4.3 2.6 5.2 5.1 5.5-.6.6-.6 1.2-.5 2v3.1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13"/><path d="m13 7 5 5-5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 6.2-2.5 6.6-2.5 8.5h17C20.5 15.6 18 15.2 18 9Z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.4L19 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2.4"/><path d="M16 8V6.4A2.4 2.4 0 0 0 13.6 4H6.4A2.4 2.4 0 0 0 4 6.4v7.2A2.4 2.4 0 0 0 6.4 16H8"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.8 9.5A7.6 7.6 0 1 1 4.3 14"/><path d="M4 5.6v4.2h4.2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 8.2 4.4L12 11.8 3.8 7.4 12 3Z"/><path d="m4 12 8 4.3 8-4.3"/><path d="m4 16.5 8 4.3 8-4.3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4"/><path d="m15.5 8 4 4-4 4"/><path d="m13.2 5-2.4 14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6.8 8 5.2-8 5.2V6.8Z"/></symbol>
+  </svg>
+
+  <header class="site-head wrap">
+    <a class="brand" href="#top" aria-label="Glass Lab 首页">
+      <span class="brand__mark" aria-hidden="true"><span></span></span>
+      <span class="brand__name">GLASS<span>LAB</span></span>
+    </a>
+    <div class="head__actions">
+      <span class="head__badge"><i></i> Liquid Glass 3.0</span>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" aria-pressed="false">
+        <svg class="icon theme-icon theme-icon--sun"><use href="#i-sun"/></svg>
+        <svg class="icon theme-icon theme-icon--moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/kid941005/design-system-liquid-glass" target="_blank" rel="noreferrer" aria-label="GitHub 仓库">
+        <svg class="icon"><use href="#i-github"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="hero">
+      <div class="hero__copy reveal">
+        <span class="eyebrow"><span class="eyebrow__dot"></span> INTERACTIVE GLASS SYSTEM</span>
+        <h1>把界面<br /><span class="grad">做成一块<br />会呼吸的玻璃</span></h1>
+        <p class="lede">真折射、镜面高光、边缘色散，不是一层模糊。拖动右侧透镜，或者直接滚下去，把每个控件都摸一遍。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#components">开始探索 <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <button class="btn btn--glass btn--lg" type="button" data-open>打开控制台</button>
+        </div>
+        <div class="hero__meta">
+          <div><strong>26<span>px</span></strong><small>displacement</small></div>
+          <div><strong>200<span>%</span></strong><small>saturation</small></div>
+          <div><strong>±1.2<span>px</span></strong><small>dispersion</small></div>
+        </div>
+      </div>
+
+      <div class="hero__stage reveal" id="stage">
+        <div class="stage__grid" aria-hidden="true"></div>
+        <span class="orb orb--blue" aria-hidden="true"></span>
+        <span class="orb orb--pink" aria-hidden="true"></span>
+        <span class="orb orb--teal" aria-hidden="true"></span>
+        <div class="stage__spectrum" aria-hidden="true"></div>
+
+        <div class="stage__card stage__card--back glass">
+          <span class="stage__kicker">LIVE FILTER</span>
+          <strong>url(#lg-distort)</strong>
+          <div class="stage__meter"><i></i></div>
+          <small>feTurbulence → feDisplacementMap</small>
+        </div>
+
+        <div class="stage__card stage__card--front glass">
+          <div class="stage__top"><span class="live"><i></i> LIVE</span><span class="mono">GLASS 3.0</span></div>
+          <div class="stage__number">26<span>px</span></div>
+          <p>displacement scale</p>
+          <div class="stage__chips"><span>blur 30</span><span>sat 200%</span><span>±1.2px</span></div>
+        </div>
+
+        <div class="lens" id="lens" aria-hidden="true">
+          <span class="lens__ring"></span>
+          <span class="lens__label">拖动我</span>
+        </div>
+        <div class="stage__hint"><span></span> 拖动透镜 · 观察背景折射</div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>REAL REFRACTION</span><i></i><span>SPECULAR HIGHLIGHT</span><i></i><span>EDGE DISPERSION</span><i></i><span>POINTER DROPLET</span><i></i><span>GLASS DOCK</span><i></i>
+        <span>REAL REFRACTION</span><i></i><span>SPECULAR HIGHLIGHT</span><i></i><span>EDGE DISPERSION</span><i></i><span>POINTER DROPLET</span><i></i><span>GLASS DOCK</span><i></i>
+      </div>
+    </div>
+
+    <section class="section wrap" id="components">
+      <div class="sec-head reveal">
+        <span class="sec-index">01</span>
+        <div>
+          <p class="eyebrow">COMPONENT BENCH</p>
+          <h2>每个控件，<span class="grad">都过一遍玻璃</span></h2>
+        </div>
+        <p class="sec-desc">按钮、输入、分段、开关、标签页、弹层和 Dock 共用同一套折射层。下面全部可点。</p>
+      </div>
+
+      <div class="bench">
+        <article class="tile card span-5 reveal">
+          <div class="tile__head"><span class="tile__label">BUTTONS</span><span class="tile__hint">3 variants</span></div>
+          <h3 class="tile__title">按压时，玻璃会回弹</h3>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="button">Primary</button>
+            <button class="btn btn--glass" type="button">Glass</button>
+            <button class="btn btn--ghost" type="button">Ghost <svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="btn-row btn-row--sm">
+            <button class="btn btn--glass btn--sm" type="button">Small</button>
+            <button class="btn btn--glass btn--sm" type="button">Another</button>
+            <span class="tile__note">hover 抬 2px，active 压到 .97</span>
+          </div>
+        </article>
+
+        <article class="tile card span-4 reveal">
+          <div class="tile__head"><span class="tile__label">INPUT</span><span class="tile__hint">focus ring</span></div>
+          <h3 class="tile__title">输入框也是玻璃</h3>
+          <div class="field">
+            <div class="field__control"><input class="field__input" type="email" placeholder="you@studio.com" aria-label="工作邮箱" /></div>
+          </div>
+          <p class="tile__note">聚焦时出现 2px 光环 + 边缘高光；暗色下底色会降到 10% 白。</p>
+        </article>
+
+        <article class="tile card span-3 reveal">
+          <div class="tile__head"><span class="tile__label">TOGGLES</span><span class="tile__hint">state</span></div>
+          <div class="toggle-row">
+            <div><strong>Refraction</strong><small>真折射</small></div>
+            <button class="switch" type="button" role="switch" aria-checked="true" data-on="true" data-toggle="refraction" aria-label="开启真折射"><span class="switch__thumb"></span></button>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Dispersion</strong><small>边缘色散</small></div>
+            <button class="switch" type="button" role="switch" aria-checked="true" data-on="true" data-toggle="dispersion" aria-label="开启边缘色散"><span class="switch__thumb"></span></button>
+          </div>
+          <div class="seg" id="labSeg" role="tablist" aria-label="玻璃厚度" style="--n:3;--i:0">
+            <span class="seg__indicator" aria-hidden="true"></span>
+            <button class="seg__item" type="button" role="tab" aria-selected="true">薄</button>
+            <button class="seg__item" type="button" role="tab" aria-selected="false">标准</button>
+            <button class="seg__item" type="button" role="tab" aria-selected="false">厚</button>
+          </div>
+        </article>
+
+        <article class="tile card span-7 reveal">
+          <div class="tile__head"><span class="tile__label">TABS</span><span class="tile__hint">indicator springs</span></div>
+          <div class="tabs" id="labTabs">
+            <div class="tabs__list" role="tablist" aria-label="玻璃层次">
+              <button class="tabs__tab" type="button" role="tab" aria-selected="true" data-tab="0">表面</button>
+              <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-tab="1">折射</button>
+              <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-tab="2">色散</button>
+              <span class="tabs__indicator" aria-hidden="true"></span>
+            </div>
+            <div class="tabs__panel" role="tabpanel">
+              <div class="tab-body" data-panel="0">
+                <span class="tab-body__kicker">LAYER 01</span>
+                <h3>先有表面，再有玻璃</h3>
+                <p>1px 白色描边、顶部 96% 高光、底部 28% 内环。三者叠出“厚度”，而不是一块半透明色块。</p>
+                <div class="chips"><span>inset 0 1px 1px</span><span>inset ring .28</span></div>
+              </div>
+              <div class="tab-body" data-panel="1" hidden>
+                <span class="tab-body__kicker">LAYER 02</span>
+                <h3>背景被真正弯折</h3>
+                <p>feTurbulence 生成噪声，feDisplacementMap 以 26px 位移采样背景。玻璃后面的色带会跟着边缘流动。</p>
+                <div class="chips"><span>scale 26</span><span>baseFrequency .009 .013</span></div>
+              </div>
+              <div class="tab-body" data-panel="2" hidden>
+                <span class="tab-body__kicker">LAYER 03</span>
+                <h3>1.2px 的冷暖分离</h3>
+                <p>位移结果拆成 R/G/B，红通道右移、蓝通道左移，再用 screen 合成。边缘出现很细的青/品红散边。</p>
+                <div class="chips"><span>R +1.2px</span><span>B −1.2px</span><span>screen</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile card span-5 reveal">
+          <div class="tile__head"><span class="tile__label">FEEDBACK</span><span class="tile__hint">toast + modal</span></div>
+          <h3 class="tile__title">把反馈也做成玻璃</h3>
+          <p class="tile__note">Toast 和 Modal 复用同一套折射、镜面与色散层，不是另一套皮肤。</p>
+          <div class="btn-row">
+            <button class="btn btn--glass" type="button" id="toastBtn">触发 Toast</button>
+            <button class="btn btn--primary" type="button" data-open>打开 Modal</button>
+          </div>
+          <div class="notif">
+            <span class="notif__icon"><svg class="icon"><use href="#i-bell"/></svg></span>
+            <div><strong>新通知</strong><small>玻璃层已同步到 14 个组件</small></div>
+            <span class="notif__time">now</span>
+          </div>
+        </article>
+
+        <article class="tile card span-4 reveal profile">
+          <div class="profile__top">
+            <span class="avatar">GL</span>
+            <div><strong>Glass Lab</strong><small>Liquid Glass 3.0</small></div>
+            <span class="status-pill">LIVE</span>
+          </div>
+          <p class="tile__note">一个用真折射做界面的实验场。所有控件都能点、能聚焦、能键盘操作。</p>
+          <div class="profile__stats"><div><strong>14</strong><small>组件</small></div><div><strong>5</strong><small>Dock 入口</small></div><div><strong>0</strong><small>依赖</small></div></div>
+        </article>
+
+        <article class="tile card span-4 reveal">
+          <div class="tile__head"><span class="tile__label">SPEC</span><span class="tile__hint">measured</span></div>
+          <div class="metric"><span>Refraction</span><div class="metric__bar"><i style="width:86%"></i></div><b>26px</b></div>
+          <div class="metric"><span>Specular</span><div class="metric__bar"><i style="width:96%"></i></div><b>.96</b></div>
+          <div class="metric"><span>Dispersion</span><div class="metric__bar"><i style="width:62%"></i></div><b>±1.2</b></div>
+          <p class="tile__note">数值来自 <code>assets/components.css</code> 的 3.0 层，可直接抄。</p>
+        </article>
+
+        <article class="tile card span-4 reveal">
+          <div class="tile__head"><span class="tile__label">DOCK</span><span class="tile__hint">always on</span></div>
+          <div class="mini-dock" aria-hidden="true">
+            <span class="mini-dock__item is-on"><svg class="icon"><use href="#i-home"/></svg></span>
+            <span class="mini-dock__item"><svg class="icon"><use href="#i-grid"/></svg></span>
+            <span class="mini-dock__item"><svg class="icon"><use href="#i-sliders"/></svg></span>
+            <span class="mini-dock__item"><svg class="icon"><use href="#i-spark"/></svg></span>
+            <span class="mini-dock__item"><svg class="icon"><use href="#i-info"/></svg></span>
+          </div>
+          <h3 class="tile__title">Dock 常驻底部</h3>
+          <p class="tile__note">5 个入口，点击平滑滚动，滚动时高亮跟随；指针划过会出现水滴融合。</p>
+          <a class="btn btn--ghost btn--sm" href="#playground">去调参 <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="playground">
+      <div class="sec-head reveal">
+        <span class="sec-index">02</span>
+        <div>
+          <p class="eyebrow">LIVE PLAYGROUND</p>
+          <h2>调到你想要的<span class="grad">那层玻璃</span></h2>
+        </div>
+        <p class="sec-desc">拖动滑杆，右侧 CSS 实时更新。预览保留真折射，再叠加 blur、饱和度、亮度、底色和圆角。</p>
+      </div>
+
+      <div class="playground">
+        <div class="preview-wrap reveal">
+          <div class="preview-field" aria-hidden="true">
+            <div class="preview-field__stripes"></div>
+            <span class="preview-orb preview-orb--a"></span>
+            <span class="preview-orb preview-orb--b"></span>
+            <span class="preview-orb preview-orb--c"></span>
+          </div>
+          <div class="preview-glass" id="previewGlass">
+            <div class="preview-glass__top"><span>LIVE PREVIEW</span><span class="preview-pulse"></span></div>
+            <h3>Glass, tuned.</h3>
+            <p>背景的色带穿过玻璃，边缘出现 1.2px 的冷暖分离。</p>
+            <div class="preview-glass__chips"><span>refract</span><span>specular</span><span>disperse</span></div>
+          </div>
+          <div class="preview-hint"><span></span> 背景是高频色带，方便观察折射</div>
+        </div>
+
+        <aside class="controls card reveal">
+          <div class="tile__head"><span class="tile__label">CONTROLS</span><span class="tile__hint">实时</span></div>
+          <h3 class="tile__title">玻璃参数</h3>
+
+          <label class="range">
+            <span class="range__top"><span>Blur</span><b id="vBlur">14 px</b></span>
+            <input id="pBlur" type="range" min="0" max="30" value="14" step="1" />
+          </label>
+          <label class="range">
+            <span class="range__top"><span>Saturation</span><b id="vSat">200 %</b></span>
+            <input id="pSat" type="range" min="100" max="300" value="200" step="5" />
+          </label>
+          <label class="range">
+            <span class="range__top"><span>Opacity</span><b id="vAlpha">0.18</b></span>
+            <input id="pAlpha" type="range" min="0.05" max="0.45" value="0.18" step="0.01" />
+          </label>
+          <label class="range">
+            <span class="range__top"><span>Radius</span><b id="vRadius">28 px</b></span>
+            <input id="pRadius" type="range" min="8" max="44" value="28" step="1" />
+          </label>
+          <label class="range">
+            <span class="range__top"><span>Brightness</span><b id="vBright">1.06</b></span>
+            <input id="pBright" type="range" min="0.90" max="1.20" value="1.06" step="0.01" />
+          </label>
+
+          <div class="tints" role="group" aria-label="玻璃染色">
+            <button class="tint is-active" type="button" data-tint="91,140,255" style="--tint:#5b8cff" aria-label="蓝色"></button>
+            <button class="tint" type="button" data-tint="177,140,255" style="--tint:#b18cff" aria-label="紫色"></button>
+            <button class="tint" type="button" data-tint="60,220,200" style="--tint:#3cdcc8" aria-label="青色"></button>
+            <button class="tint" type="button" data-tint="255,122,200" style="--tint:#ff7ac8" aria-label="粉色"></button>
+          </div>
+
+          <div class="controls__actions">
+            <button class="btn btn--glass btn--sm" type="button" id="copyCss"><svg class="icon"><use href="#i-copy"/></svg> 复制 CSS</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="resetCss"><svg class="icon"><use href="#i-reset"/></svg> 重置</button>
+          </div>
+          <pre class="code" id="cssOut" aria-live="polite"></pre>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="motion">
+      <div class="sec-head reveal">
+        <span class="sec-index">03</span>
+        <div>
+          <p class="eyebrow">MOTION &amp; STATES</p>
+          <h2>玻璃的手感，<span class="grad">在毫秒里</span></h2>
+        </div>
+        <p class="sec-desc">Hover 抬升、press 回弹、focus 光环。过渡统一用同一条缓动，玻璃才不会“散架”。</p>
+      </div>
+
+      <div class="motion-grid">
+        <article class="motion-card card reveal">
+          <span class="tile__label">HOVER</span>
+          <h3>抬起 4px</h3>
+          <button class="demo-lift" type="button">Hover me <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <code>translateY(-4px) · 180ms · ease-out</code>
+        </article>
+        <article class="motion-card card reveal">
+          <span class="tile__label">PRESS</span>
+          <h3>压到 .96</h3>
+          <button class="demo-press" type="button">Press me</button>
+          <code>scale(.96) · 120ms · ease-out</code>
+        </article>
+        <article class="motion-card card reveal">
+          <span class="tile__label">FOCUS</span>
+          <h3>2px 光环</h3>
+          <div class="field demo-focus"><div class="field__control"><input class="field__input" placeholder="Tab 到这里" aria-label="聚焦演示" /></div></div>
+          <code>outline 2px · offset 2px</code>
+        </article>
+      </div>
+
+      <div class="timing card reveal">
+        <div class="timing__head">
+          <div><span class="tile__label">MOTION TOKENS</span><h3>四个时长，一条曲线</h3></div>
+          <p>点击任一卡片复制值</p>
+        </div>
+        <div class="timing__grid">
+          <button class="timing__item" type="button" data-copy="120ms"><b>120ms</b><span>fast · press</span><code>var(--dur-fast)</code></button>
+          <button class="timing__item" type="button" data-copy="180ms"><b>180ms</b><span>base · hover</span><code>var(--dur-base)</code></button>
+          <button class="timing__item" type="button" data-copy="240ms"><b>240ms</b><span>med · overlay</span><code>var(--dur-med)</code></button>
+          <button class="timing__item" type="button" data-copy="320ms"><b>320ms</b><span>slow · sheet</span><code>var(--dur-slow)</code></button>
+        </div>
+        <div class="curve"><span>ease-out</span><code>cubic-bezier(.22,.61,.36,1)</code><span>spring</span><code>cubic-bezier(.34,1.56,.64,1)</code></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about">
+      <div class="about card reveal">
+        <div class="about__copy">
+          <span class="eyebrow">HOW TO USE</span>
+          <h2>三层就够：<span class="grad">defs、变量、组件</span></h2>
+          <p class="lede">这个页面没有构建步骤，只引两份 CSS。把同样的结构搬进你的项目，再把组件换成 React / Vue 版本即可。</p>
+          <ol class="steps">
+            <li><b>01</b><div><strong>放 defs</strong><span>把 <code>#lg-distort</code>、<code>#lg-distort-soft</code> 和 <code>#dock-goo</code> 放进页面顶层 SVG。</span></div></li>
+            <li><b>02</b><div><strong>设变量</strong><span><code>:root{--lg-refract:url(#lg-distort);--lg-refract-soft:url(#lg-distort-soft)}</code></span></div></li>
+            <li><b>03</b><div><strong>用组件</strong><span>加 <code>.glass</code> / <code>.card</code> / <code>.btn--glass</code>，或直接用 <code>assets/ui.tsx</code>。</span></div></li>
+          </ol>
+        </div>
+        <div class="about__side">
+          <a class="link-card" href="https://github.com/kid941005/design-system-liquid-glass" target="_blank" rel="noreferrer">
+            <span class="link-card__icon"><svg class="icon"><use href="#i-github"/></svg></span>
+            <div><strong>GitHub 仓库</strong><small>kid941005/design-system-liquid-glass</small></div>
+            <svg class="icon link-card__arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="link-card" href="../skill-smoke/gallery.html">
+            <span class="link-card__icon"><svg class="icon"><use href="#i-layers"/></svg></span>
+            <div><strong>组件审计页</strong><small>14 个组件的 computed 折射/色散</small></div>
+            <svg class="icon link-card__arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="link-card" href="../index.html">
+            <span class="link-card__icon"><svg class="icon"><use href="#i-spark"/></svg></span>
+            <div><strong>Aura 落地页</strong><small>同一套玻璃的完整产品页</small></div>
+            <svg class="icon link-card__arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <p class="about__note">没有可引用的“iOS 27 官方规范”时，这套实现就是最接近的可复用替代：真折射 + 镜面 + 色散，全部参数在仓库里。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer__brand"><span class="brand__mark" aria-hidden="true"><span></span></span><span>GLASS LAB</span></div>
+    <p>© 2026 Glass Lab · Liquid Glass 3.0 · 用真折射构建</p>
+    <div class="footer__links"><a href="#components">组件</a><a href="#playground">调参</a><a href="#motion">动效</a><a href="#about">关于</a></div>
+  </footer>
+
+  <nav class="dock dock--refract lab-dock" id="dock" aria-label="页面导航">
+    <span class="dock__active" aria-hidden="true"></span>
+    <span class="dock__droplet" aria-hidden="true"></span>
+    <button class="dock__item" type="button" data-target="#top" aria-current="true" aria-label="首页">
+      <span class="dock__icon dock__icon--blue"><svg class="icon"><use href="#i-home"/></svg></span><span class="dock__label">首页</span>
+    </button>
+    <button class="dock__item" type="button" data-target="#components" aria-label="组件">
+      <span class="dock__icon dock__icon--violet"><svg class="icon"><use href="#i-grid"/></svg></span><span class="dock__label">组件</span>
+    </button>
+    <button class="dock__item" type="button" data-target="#playground" aria-label="调参">
+      <span class="dock__icon dock__icon--teal"><svg class="icon"><use href="#i-sliders"/></svg></span><span class="dock__label">调参</span>
+    </button>
+    <button class="dock__item" type="button" data-target="#motion" aria-label="动效">
+      <span class="dock__icon dock__icon--pink"><svg class="icon"><use href="#i-spark"/></svg></span><span class="dock__label">动效</span>
+    </button>
+    <button class="dock__item" type="button" data-target="#about" aria-label="关于">
+      <span class="dock__icon dock__icon--slate"><svg class="icon"><use href="#i-info"/></svg></span><span class="dock__label">关于</span>
+    </button>
+  </nav>
+
+  <div class="overlay" id="labModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-close aria-label="关闭">×</button>
+      <span class="pill">GLASS CONSOLE</span>
+      <h2 class="modal__title" id="modalTitle">这块玻璃，可以调</h2>
+      <p class="modal__desc">留个邮箱，把当前参数和 CSS 片段发给你。演示不会真的发信。</p>
+      <div class="modal__body">
+        <div class="field"><div class="field__control"><input class="field__input" id="modalEmail" type="email" placeholder="you@studio.com" aria-label="邮箱" /></div></div>
+        <div class="seg" id="modalSeg" role="tablist" aria-label="导出格式" style="--n:3;--i:1">
+          <span class="seg__indicator" aria-hidden="true"></span>
+          <button class="seg__item" type="button" role="tab" aria-selected="false">CSS</button>
+          <button class="seg__item" type="button" role="tab" aria-selected="true">React</button>
+          <button class="seg__item" type="button" role="tab" aria-selected="false">Vue</button>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" type="button" data-close>取消</button>
+        <button class="btn btn--primary" type="button" id="modalOk">应用设置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="./lab.js"></script>
+</body>
+</html>

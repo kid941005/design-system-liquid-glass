@@ -116,12 +116,14 @@ design-system-liquid-glass/
 │  ├─ tokens.css        # 亮/暗色变量 + Liquid Glass 3.0 参数
 │  ├─ components.css    # 玻璃/按钮/输入/卡片/开关/分段/模态/Toast/Tabs/Dock + 强玻璃增强层
 │  └─ ui.tsx            # React 组件（含 GlassDefs/Dock）
-├─ examples/            # 静态落地页 demo（HTML/CSS/JS，开箱即看）
-│  └─ index.html / landing.css / landing.js / README.md / skill-smoke/
+├─ examples/            # 静态 demo（HTML/CSS/JS，开箱即看）
+│  ├─ index.html / landing.css / landing.js / README.md   # Aura 落地页
+│  ├─ lab/              # Glass Lab 交互演示站（透镜/调参/Dock）
+│  └─ skill-smoke/      # 最小强玻璃样板 + gallery 审计页
 └─ examples-react/      # React + Vite + framer-motion 真折射交互 demo
    └─ src/… / README.md
 ```
 
 ## 示例 Demo
-- `examples/`：零依赖 dark-first Aurora 落地页（真折射 Dock、滚动自动隐藏、light 主题），直接打开 `index.html`；`examples/skill-smoke/index.html` 是仅用 tokens+components 拼出的最小强玻璃样板，可直接对照。
+- `examples/`：零依赖 dark-first Aurora 落地页（真折射 Dock、滚动自动隐藏、light 主题），直接打开 `index.html`；`examples/lab/` 是能点能滚的 Glass Lab 演示站（可拖动折射透镜、实时调参、滚动联动 Dock）；`examples/skill-smoke/index.html` 是仅用 tokens+components 拼出的最小强玻璃样板，可直接对照。
 - `examples-react/`：React + Vite + framer-motion 交互版，含真实折射、可拖动透镜、Dock 水滴融合、模态/Toast/Tabs/价格切换；`npm i && npm run dev`，详见其 README。
