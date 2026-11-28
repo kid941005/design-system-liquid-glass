@@ -123,5 +123,5 @@ design-system-liquid-glass/
 ```
 
 ## 示例 Demo
-- `examples/`：零依赖静态落地页，直接打开 `index.html`；`examples/skill-smoke/index.html` 是仅用 tokens+components 拼出的最小强玻璃样板，可直接对照。
+- `examples/`：零依赖 dark-first Aurora 落地页（真折射 Dock、滚动自动隐藏、light 主题），直接打开 `index.html`；`examples/skill-smoke/index.html` 是仅用 tokens+components 拼出的最小强玻璃样板，可直接对照。
 - `examples-react/`：React + Vite + framer-motion 交互版，含真实折射、可拖动透镜、Dock 水滴融合、模态/Toast/Tabs/价格切换；`npm i && npm run dev`，详见其 README。

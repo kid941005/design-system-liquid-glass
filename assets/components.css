@@ -392,6 +392,17 @@
 
 /* ---- 深色页面上下文：玻璃上的表单无需页面再写背景/边框 ---- */
 .on-dark .field__label{ color:rgba(255,255,255,.70); }
+[data-theme="dark"] .field__control{ background-color:rgba(255,255,255,.10); border-color:rgba(255,255,255,.24); }
+[data-theme="dark"] .field__control:hover{ background-color:rgba(255,255,255,.16); }
+[data-theme="dark"] .field__input{ color:#fff; }
+[data-theme="dark"] .field__input::placeholder{ color:rgba(255,255,255,.45); }
+[data-theme="dark"] .seg__indicator,
+[data-theme="dark"] .tabs__indicator,
+.on-dark .seg__indicator,
+.on-dark .tabs__indicator{
+  background:rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.28);
+}
 .on-dark .field__control{ background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.40); }
 .on-dark .field__control:hover{ background:rgba(255,255,255,.20); }
 .on-dark .field__input{ color:#fff; }

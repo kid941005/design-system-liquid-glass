@@ -1,210 +1,285 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Aura — 让界面像水一样流动</title>
+  <meta name="theme-color" content="#05070D" />
+  <title>Aura — 把复杂收进一层玻璃</title>
   <link rel="stylesheet" href="../assets/tokens.css" />
   <link rel="stylesheet" href="../assets/components.css" />
   <link rel="stylesheet" href="./landing.css" />
 </head>
 <body>
-  <!-- 顶部导航 -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 10.2V20h13v-9.8"/><path d="M9.5 20v-5.2h5V20"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V4.5"/><path d="M4 19h16"/><path d="m7.5 15 3.2-4.3 3 2.1L18.5 7"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.5 4.5 14h6.2l-1 7.5L19.5 10h-6.3l1-7.5Z"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 6.2-2.5 6.6-2.5 8.5h17C20.5 15.6 18 15.2 18 9Z"/><path d="M10 21h4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.1 2.1-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21h-3v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.3 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3v-3h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.3 8 6.4 5.9l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V4h3v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L17.6 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v3h-.2a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.5 4.5L19.5 6.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19.5 6v5.7c0 4.8-3.2 7.7-7.5 8.8-4.3-1.1-7.5-4-7.5-8.8V6L12 3.2Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.7 2.8 6.9 7.5 7.5-4.7.6-6.9 2.8-7.5 7.5-.6-4.7-2.8-6.9-7.5-7.5 4.7-.6 6.9-2.8 7.5-7.5Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob a1"></span>
+    <span class="aurora__blob a2"></span>
+    <span class="aurora__blob a3"></span>
+    <span class="aurora__blob a4"></span>
+  </div>
+  <div class="page-grid" aria-hidden="true"></div>
+
   <header class="nav wrap" id="nav">
-    <a class="brand" href="#top">
-      <span class="brand__mark" aria-hidden>◍</span>
+    <a class="brand" href="#top" aria-label="Aura 首页">
+      <span class="brand__mark" aria-hidden="true"><span></span></span>
       <span class="brand__name">Aura</span>
     </a>
     <nav class="nav__links" aria-label="主导航">
-      <a href="#features">功能</a>
+      <a href="#features">能力</a>
       <a href="#workflow">工作方式</a>
       <a href="#pricing">定价</a>
       <a href="#faq">资源</a>
     </nav>
     <div class="nav__actions">
-      <button class="btn btn--ghost btn--sm" id="themeBtn" aria-label="切换主题">🌙</button>
-      <a href="#pricing" class="btn btn--glass btn--sm nav__cta">登录</a>
+      <button class="btn btn--ghost btn--sm icon-btn" id="themeBtn" aria-label="切换主题">
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+      </button>
+      <a href="#pricing" class="btn btn--ghost btn--sm nav__login">登录</a>
       <button class="btn btn--primary btn--sm" data-open>免费开始</button>
-      <button class="btn btn--ghost btn--sm nav__menu" id="menuBtn" aria-label="菜单">☰</button>
+      <button class="btn btn--ghost btn--sm nav__menu" id="menuBtn" aria-label="打开菜单">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
     </div>
   </header>
   <div class="mobilemenu" id="mobileMenu" hidden>
-    <a href="#features">功能</a><a href="#workflow">工作方式</a><a href="#pricing">定价</a><a href="#faq">资源</a>
+    <a href="#features">能力</a><a href="#workflow">工作方式</a><a href="#pricing">定价</a><a href="#faq">资源</a>
   </div>
 
   <main id="top">
-    <!-- Hero -->
     <section class="hero wrap">
-      <div class="hero__copy">
-        <span class="pill">✨ 全新 Liquid Glass 视觉系统</span>
-        <h1>让界面<br/>像水一样流动</h1>
-        <p class="lede">Aura 把分析、协作与自动化装进一层会呼吸的玻璃。更少的边框，更清晰的层次，快得几乎感觉不到延迟。</p>
+      <div class="hero__copy reveal">
+        <span class="pill"><span class="pill__spark"><svg class="icon"><use href="#i-spark"/></svg></span> Liquid Glass 3.0 · 全新视觉系统</span>
+        <h1>把复杂的工作<br /><span class="grad">收进一层玻璃</span></h1>
+        <p class="lede">实时分析、自动化与协作，全部收进一层会折射的玻璃。没有多余边框，只有清晰的层次和更快的反馈。</p>
         <div class="hero__cta">
-          <button class="btn btn--primary btn--lg" data-open>免费开始</button>
-          <button class="btn btn--glass btn--lg" id="demoBtn">观看演示 ▶</button>
+          <button class="btn btn--primary btn--lg" data-open>开始使用 <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn--glass btn--lg" id="demoBtn"><svg class="icon"><use href="#i-play"/></svg> 观看实时演示</button>
         </div>
-        <div class="hero__meta">无需信用卡 · 14 天全功能 · 随时取消</div>
+        <div class="hero__proof">
+          <div class="avatars" aria-hidden="true"><span>林</span><span>周</span><span>Y</span><span>M</span></div>
+          <div class="proof__copy"><b>4,000+ 团队</b><span>正在用 Aura 构建产品</span></div>
+          <div class="proof__badge"><svg class="icon"><use href="#i-shield"/></svg> SOC 2</div>
+        </div>
       </div>
-      <div class="hero__preview">
-        <div class="preview card">
-          <div class="preview__bar">
+
+      <div class="hero__visual reveal">
+        <div class="console card">
+          <div class="console__bar">
             <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-            <span class="preview__title">Aura 控制台</span>
+            <span class="console__title">Aura Console</span>
+            <span class="live"><i></i>LIVE</span>
           </div>
-          <div class="preview__stats">
-            <div class="stat"><span class="stat__label">活跃用户</span><span class="stat__value">12.8k</span><span class="stat__delta">+18%</span></div>
-            <div class="stat"><span class="stat__label">转化率</span><span class="stat__value">4.6%</span><span class="stat__delta">+2.1%</span></div>
-            <div class="stat"><span class="stat__label">延迟</span><span class="stat__value">38ms</span><span class="stat__delta">-9ms</span></div>
+          <div class="kpis">
+            <div class="kpi"><span class="kpi__label">活跃用户</span><b class="kpi__value">12.8k</b><span class="kpi__delta">+18.2%</span></div>
+            <div class="kpi"><span class="kpi__label">转化率</span><b class="kpi__value">4.6%</b><span class="kpi__delta">+2.1%</span></div>
+            <div class="kpi"><span class="kpi__label">P95 延迟</span><b class="kpi__value">38ms</b><span class="kpi__delta kpi__delta--down">-9ms</span></div>
           </div>
-          <div class="preview__chart" aria-hidden>
-            <i style="height:34%"></i><i style="height:52%"></i><i style="height:41%"></i><i style="height:66%"></i>
-            <i style="height:48%"></i><i style="height:74%"></i><i style="height:58%"></i><i style="height:88%"></i>
-            <i style="height:63%"></i><i style="height:79%"></i><i style="height:92%"></i><i style="height:70%"></i>
+          <div class="chart-head"><span>过去 7 天</span><span class="chart-legend"><i></i>活跃度</span></div>
+          <div class="chart-wrap">
+            <svg class="chart" viewBox="0 0 440 170" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#7AA7FF" stop-opacity=".42"/>
+                  <stop offset="1" stop-color="#7AA7FF" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="chartLine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7AA7FF"/><stop offset=".55" stop-color="#B69CFF"/><stop offset="1" stop-color="#5EEAD4"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 132 C36 128 56 112 84 116 S136 92 164 98 S214 62 246 70 S300 44 332 52 S392 30 440 34 L440 170 L0 170 Z" fill="url(#chartFill)"/>
+              <path d="M0 132 C36 128 56 112 84 116 S136 92 164 98 S214 62 246 70 S300 44 332 52 S392 30 440 34" fill="none" stroke="url(#chartLine)" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="332" cy="52" r="4.2" fill="#B69CFF"/>
+              <circle cx="332" cy="52" r="8" fill="none" stroke="#B69CFF" stroke-opacity=".28"/>
+            </svg>
           </div>
-          <div class="preview__rows">
-            <div class="row"><span class="row__av"></span><span class="row__t">设计评审 · 版本 3.2</span><span class="tag">进行中</span></div>
-            <div class="row"><span class="row__av"></span><span class="row__t">增长实验 · 落地页 A/B</span><span class="tag tag--ok">已发布</span></div>
+          <div class="activity">
+            <div class="activity__row"><span class="activity__icon activity__icon--blue"><svg class="icon"><use href="#i-bolt"/></svg></span><span class="activity__name">新用户激活流程</span><span class="tag tag--ok">已完成</span></div>
+            <div class="activity__row"><span class="activity__icon activity__icon--violet"><svg class="icon"><use href="#i-chart"/></svg></span><span class="activity__name">增长实验 · 落地页 B</span><span class="tag">进行中</span></div>
           </div>
         </div>
-        <div class="float float--1 glass">▲ +24% 周活</div>
-        <div class="float float--2 glass">⚡ 0.4s 首屏</div>
+        <div class="float-chip float-chip--a"><span class="chip-dot"></span>实时同步</div>
+        <div class="float-chip float-chip--b"><b>0.4s</b> 首屏</div>
       </div>
+      <a class="hero__scroll" href="#features" aria-label="向下浏览"><span>SCROLL</span><i></i></a>
     </section>
 
-    <!-- 信任行 -->
-    <section class="logos wrap" aria-label="客户">
-      <span>已被 4,000+ 团队使用</span>
-      <div class="logos__row">
-        <b>Northwind</b><b>Orbit</b><b>Lumen</b><b>Kinetic</b><b>Halcyon</b>
-      </div>
+    <section class="logos wrap reveal" aria-label="客户">
+      <span class="logos__label">被 4,000+ 团队信任</span>
+      <div class="logos__row"><b>NORTHWIND</b><b>ORBIT</b><b>LUMEN</b><b>KINETIC</b><b>HALCYON</b></div>
     </section>
 
-    <!-- 功能 -->
     <section class="section wrap" id="features">
-      <div class="section__head">
+      <div class="section__head reveal">
         <span class="pill">核心能力</span>
-        <h2>一切都在同一层玻璃里</h2>
-        <p class="lede">不做花哨的功能堆砌，只把最关键的三件事做到极致。</p>
+        <h2>不是更多功能，<br />是更少摩擦</h2>
+        <p class="lede">把分析、自动化和安全收进同一套界面语言，让每一次点击都更直接。</p>
       </div>
-      <div class="grid grid--3">
-        <article class="card card--interactive feature" tabindex="0">
-          <div class="feature__ico">📊</div>
-          <h3>实时分析</h3>
-          <p>流式指标与漏斗秒级刷新，玻璃卡片里就能看懂每一次点击。</p>
+      <div class="bento">
+        <article class="bento__main card card--interactive reveal">
+          <div class="bento__copy">
+            <span class="eyebrow">REAL-TIME</span>
+            <h3>实时分析，秒级刷新</h3>
+            <p>流式指标与漏斗在同一层玻璃里更新。不用切页，也不用等报表。</p>
+            <a class="text-link" href="#workflow">看看怎么用 <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="mini-chart" aria-hidden="true">
+            <div class="mini-chart__head"><span>转化漏斗</span><b>+24.8%</b></div>
+            <div class="bars"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:47%"></i><i style="--h:64%"></i><i style="--h:58%"></i><i style="--h:78%"></i><i style="--h:70%"></i><i style="--h:92%"></i></div>
+            <div class="mini-chart__axis"><span>周一</span><span>今天</span></div>
+          </div>
         </article>
-        <article class="card card--interactive feature" tabindex="0">
-          <div class="feature__ico">⚡</div>
-          <h3>自动化流程</h3>
-          <p>用自然语言描述规则，Aura 自动编排任务并回报结果。</p>
+        <article class="bento__side card card--interactive reveal">
+          <span class="eyebrow">AUTOMATION</span>
+          <h3>一句话，自动跑完</h3>
+          <p>描述目标，Aura 自动拆解成可执行流程。</p>
+          <div class="flow" aria-hidden="true">
+            <span class="flow__node">触发</span><i></i><span class="flow__node">筛选</span><i></i><span class="flow__node flow__node--on">发送</span>
+          </div>
         </article>
-        <article class="card card--interactive feature" tabindex="0">
-          <div class="feature__ico">🛡️</div>
-          <h3>企业级安全</h3>
-          <p>SSO、审计日志与区域化存储，默认开启，无需额外配置。</p>
+        <article class="bento__side card card--interactive reveal">
+          <span class="eyebrow">SECURITY</span>
+          <h3>默认安全</h3>
+          <p>SSO、审计日志、区域化存储，开箱即用。</p>
+          <div class="secure" aria-hidden="true"><span class="secure__ring"><svg class="icon"><use href="#i-shield"/></svg></span><span class="secure__line"></span><span class="secure__meta">SOC 2 · ISO 27001</span></div>
         </article>
       </div>
     </section>
 
-    <!-- 工作方式（Tabs） -->
     <section class="section wrap" id="workflow">
-      <div class="section__head">
-        <span class="pill">工作方式</span>
-        <h2>三步开始，像调节亮度一样简单</h2>
-      </div>
-      <div class="tabs workflow" id="workflowTabs">
-        <div class="tabs__list" role="tablist" aria-label="工作方式">
-          <button class="tabs__tab" role="tab" aria-selected="true" data-tab="0">连接数据</button>
-          <button class="tabs__tab" role="tab" aria-selected="false" data-tab="1">描述目标</button>
-          <button class="tabs__tab" role="tab" aria-selected="false" data-tab="2">自动执行</button>
-          <span class="tabs__indicator" aria-hidden></span>
+      <div class="workflow-grid">
+        <div class="section__head section__head--left reveal">
+          <span class="pill">工作方式</span>
+          <h2>三步开始，<br />像调节亮度一样简单</h2>
+          <p class="lede">不写 ETL，不搭工作流。把数据连上，把目标说清楚，剩下的交给 Aura。</p>
+          <div class="workflow__meta"><span><b>01</b> 连接</span><span><b>02</b> 描述</span><span><b>03</b> 执行</span></div>
         </div>
-        <div class="tabs__panel" role="tabpanel">
-          <div class="panel" data-panel="0">
-            <h3>连接你的数据源</h3>
-            <p>几十个原生连接器，扫码即连；无需写一行 ETL 代码。</p>
-          </div>
-          <div class="panel" data-panel="1" hidden>
-            <h3>用一句话描述目标</h3>
-            <p>“把上周注册但未激活的用户找出来并发送提醒”——Aura 自动理解并拆解。</p>
-          </div>
-          <div class="panel" data-panel="2" hidden>
-            <h3>坐等结果</h3>
-            <p>任务在后台运行，进度以玻璃通知实时推送，完成即刻可用。</p>
+        <div class="workflow__panel card reveal">
+          <div class="tabs" id="workflowTabs">
+            <div class="tabs__list" role="tablist" aria-label="工作方式">
+              <button class="tabs__tab" role="tab" aria-selected="true" data-tab="0">连接数据</button>
+              <button class="tabs__tab" role="tab" aria-selected="false" data-tab="1">描述目标</button>
+              <button class="tabs__tab" role="tab" aria-selected="false" data-tab="2">自动执行</button>
+              <span class="tabs__indicator" aria-hidden></span>
+            </div>
+            <div class="tabs__panel" role="tabpanel">
+              <div class="panel" data-panel="0">
+                <div class="panel__kicker">STEP 01</div>
+                <h3>连接你的数据源</h3>
+                <p>几十个原生连接器，扫码即连；权限与字段映射自动完成。</p>
+                <div class="connectors"><span>Stripe</span><span>Postgres</span><span>HubSpot</span><span>+ 24</span></div>
+              </div>
+              <div class="panel" data-panel="1" hidden>
+                <div class="panel__kicker">STEP 02</div>
+                <h3>用一句话描述目标</h3>
+                <p>“把上周注册但未激活的用户找出来，发送一条提醒。” Aura 自动理解并拆解。</p>
+                <div class="prompt-box"><span class="prompt-box__dot"></span>找出上周注册但未激活的用户，发送提醒<span class="caret"></span></div>
+              </div>
+              <div class="panel" data-panel="2" hidden>
+                <div class="panel__kicker">STEP 03</div>
+                <h3>坐等结果</h3>
+                <p>任务在后台运行，进度以玻璃通知实时推送，完成即刻可用。</p>
+                <div class="progress"><span style="--p:72%"></span><b>72%</b></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 定价 -->
     <section class="section wrap" id="pricing">
-      <div class="section__head">
+      <div class="section__head reveal">
         <span class="pill">定价</span>
         <h2>按团队规模，透明计价</h2>
+        <p class="lede">从个人项目到大型组织，随时升级或取消。</p>
         <div class="seg pricing-seg" id="billingSeg" role="tablist" style="--n:2; --i:0">
           <span class="seg__indicator" aria-hidden></span>
           <button class="seg__item" role="tab" aria-selected="true" data-bill="m">按月</button>
           <button class="seg__item" role="tab" aria-selected="false" data-bill="y">按年 · 省 20%</button>
         </div>
       </div>
-      <div class="grid grid--3">
-        <article class="card price">
-          <h3>Starter</h3>
+      <div class="price-grid">
+        <article class="card price reveal">
+          <span class="price__name">Starter</span>
           <div class="price__num"><span class="amount" data-m="0" data-y="0">$0</span><span class="per">/月</span></div>
           <p class="price__desc">个人与小项目</p>
           <ul><li>5 个看板</li><li>基础分析</li><li>社区支持</li></ul>
-          <button class="btn btn--glass">选择</button>
+          <button class="btn btn--glass">选择 Starter</button>
         </article>
-        <article class="card price price--hot">
+        <article class="card price price--hot reveal">
           <span class="price__badge">最受欢迎</span>
-          <h3>Growth</h3>
+          <span class="price__name">Growth</span>
           <div class="price__num"><span class="amount" data-m="29" data-y="23">$29</span><span class="per">/月</span></div>
           <p class="price__desc">成长中的团队</p>
           <ul><li>无限看板</li><li>自动化流程</li><li>优先支持</li></ul>
           <button class="btn btn--primary">立即开始</button>
         </article>
-        <article class="card price">
-          <h3>Scale</h3>
+        <article class="card price reveal">
+          <span class="price__name">Scale</span>
           <div class="price__num"><span class="amount" data-m="89" data-y="71">$89</span><span class="per">/月</span></div>
           <p class="price__desc">大型组织</p>
           <ul><li>SSO / 审计</li><li>区域化存储</li><li>专属客户成功</li></ul>
           <button class="btn btn--glass">联系销售</button>
         </article>
       </div>
-      <div class="card prefs">
-        <div>
-          <strong>需要加急支持？</strong>
-          <p class="muted">开启后按 4 小时 SLA 响应。</p>
-        </div>
+      <div class="card prefs reveal">
+        <div><strong>需要加急支持？</strong><p class="muted">开启后按 4 小时 SLA 响应。</p></div>
         <button class="switch" role="switch" aria-checked="false" data-on="false" id="prioSwitch" aria-label="加急支持"><span class="switch__thumb"></span></button>
       </div>
     </section>
 
-    <!-- CTA -->
     <section class="section wrap" id="faq">
-      <div class="card cta glass--strong">
-        <h2>现在就让界面流动起来</h2>
-        <p class="lede">14 天全功能免费，之后随你决定。</p>
-        <div class="hero__cta">
+      <div class="cta card reveal">
+        <div class="cta__glow" aria-hidden="true"></div>
+        <span class="pill">14 天全功能</span>
+        <h2>现在，把界面<br /><span class="grad">调成流动的</span></h2>
+        <p class="lede">不用信用卡。14 天后随你决定。</p>
+        <div class="cta__form">
+          <div class="field"><div class="field__control"><input class="field__input" type="email" placeholder="you@company.com" aria-label="工作邮箱" /></div></div>
           <button class="btn btn--primary btn--lg" data-open>免费开始</button>
-          <button class="btn btn--glass btn--lg" id="toastBtn">收到一条通知试试</button>
         </div>
+        <button class="btn btn--ghost btn--sm" id="toastBtn">先看一条通知 →</button>
       </div>
     </section>
   </main>
 
   <footer class="footer wrap">
-    <div class="brand"><span class="brand__mark" aria-hidden>◍</span><span class="brand__name">Aura</span></div>
+    <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"><span></span></span><span class="brand__name">Aura</span></a>
     <p class="muted">© 2026 Aura Labs · 用 Liquid Glass 设计系统构建</p>
+    <div class="footer__links"><a href="#features">能力</a><a href="#pricing">定价</a><a href="#faq">资源</a></div>
   </footer>
 
-  <!-- 浮动 Dock（液态玻璃 + 水滴融合） -->
-  <nav class="dock dock--refract" aria-label="快捷导航" id="dock">
+  <nav class="dock dock--refract dock--showcase" aria-label="快捷导航" id="dock">
     <svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
         <filter id="lg-distort" x="-25%" y="-25%" width="150%" height="150%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.010 0.014" numOctaves="2" seed="9" result="turb"/>
-          <feGaussianBlur in="turb" stdDeviation="2.4" result="noise"/>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="7" result="turb"/>
+          <feGaussianBlur in="turb" stdDeviation="2.2" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+          <feColorMatrix in="disp" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+          <feOffset in="r" dx="1.2" dy="0" result="r2"/>
+          <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+          <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+          <feOffset in="b" dx="-1.2" dy="0" result="b2"/>
+          <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+          <feBlend in="rg" in2="b2" mode="screen"/>
         </filter>
         <filter id="lg-distort-soft" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="5" result="turb"/>
@@ -219,20 +294,21 @@
       </defs>
     </svg>
     <div class="dock__goo" aria-hidden="true">
-      <span class="dock__drop" style="left:23px"></span>
-      <span class="dock__drop" style="left:73px"></span>
-      <span class="dock__drop" style="left:123px"></span>
-      <span class="dock__drop" style="left:173px"></span>
+      <span class="dock__drop" style="left:26px"></span>
+      <span class="dock__drop" style="left:82px"></span>
+      <span class="dock__drop" style="left:138px"></span>
+      <span class="dock__drop" style="left:194px"></span>
+      <span class="dock__drop" style="left:250px"></span>
       <span class="dock__active" style="--dock-active-x:15px"></span>
       <span class="dock__droplet"></span>
     </div>
-    <button class="dock__item" aria-current="true" aria-label="首页">🏠</button>
-    <button class="dock__item" aria-label="分析">📈</button>
-    <button class="dock__item" aria-label="通知" id="dockBell">🔔</button>
-    <button class="dock__item" aria-label="设置">⚙️</button>
+    <button class="dock__item" aria-current="true" aria-label="首页" data-label="首页"><span class="dock__icon dock__icon--blue"><svg class="icon"><use href="#i-home"/></svg></span><span class="dock__label">首页</span></button>
+    <button class="dock__item" aria-label="分析" data-label="分析"><span class="dock__icon dock__icon--violet"><svg class="icon"><use href="#i-chart"/></svg></span><span class="dock__label">分析</span></button>
+    <button class="dock__item" aria-label="自动化" data-label="自动化"><span class="dock__icon dock__icon--teal"><svg class="icon"><use href="#i-bolt"/></svg></span><span class="dock__label">自动化</span></button>
+    <button class="dock__item" aria-label="通知" id="dockBell" data-label="通知"><span class="dock__icon dock__icon--pink"><svg class="icon"><use href="#i-bell"/></svg></span><span class="dock__label">通知</span></button>
+    <button class="dock__item" aria-label="设置" data-label="设置"><span class="dock__icon dock__icon--slate"><svg class="icon"><use href="#i-settings"/></svg></span><span class="dock__label">设置</span></button>
   </nav>
 
-  <!-- 模态 -->
   <div class="overlay" id="demoModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
       <button class="modal__close" data-close aria-label="关闭">×</button>
@@ -241,9 +317,7 @@
       <div class="modal__body">
         <div class="field">
           <label class="field__label" for="em">工作邮箱</label>
-          <div class="field__control">
-            <input id="em" class="field__input" type="email" placeholder="you@company.com" />
-          </div>
+          <div class="field__control"><input id="em" class="field__input" type="email" placeholder="you@company.com" /></div>
         </div>
       </div>
       <div class="modal__footer">
@@ -254,7 +328,6 @@
   </div>
 
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
-
   <script src="./landing.js"></script>
 </body>
 </html>

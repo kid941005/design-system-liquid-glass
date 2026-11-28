@@ -7,7 +7,7 @@
 - **玻璃效果分层**：`@supports` 降级（不支持 backdrop-filter 时退半透明纯色）；进阶「真折射」用 SVG `feTurbulence + feDisplacementMap` 扭曲背后画面，非单纯模糊。
 - **Dock 液态玻璃**：`.dock` 统一为液态玻璃 + goo 水滴融合（每图标水珠、选中水珠、指针水珠），支持真折射与降级；React 组件与原生示例行为一致。
 - **组件代码**：React（顶部含 "use client"）实现 Button / Input / Card / Switch / SegmentedControl / Modal / Toast / Tabs / Dock；另附 Vue / 原生替换说明。
-- **两套 Demo**：静态落地页（零依赖）+ React + Vite + framer-motion 交互版（真实折射 + 水滴融合 Dock）。
+- **两套 Demo**：静态落地页（零依赖，dark-first Aurora，含真折射 Dock）+ React + Vite + framer-motion 交互版（真实折射 + 水滴融合 Dock）。
 - **资源清单**：references/resources.md 汇总经核查许可证的开源 UI 库 / 模板 / design skill，标注许可证与「待核实」项。
 
 ## 目录结构
@@ -79,6 +79,14 @@ npm run preview    # http://localhost:4173
 
 移动端预览见 [examples-react/_preview-mobile.png](examples-react/_preview-mobile.png)；真折射演示见 [examples-react/_preview-refraction.png](examples-react/_preview-refraction.png)。
 
+## 静态落地页（Aura，dark-first）
+`examples/index.html` 是 3.0 的完整落地页示范，不是通用模板：
+- **dark-first + aurora**：默认暗色，4 个彩色光斑 + 网格铺底；玻璃卡片、Console、Dock 都叠在彩色背景上，真折射/镜面/色散可见；右上角可切 light。
+- **Hero**：左文案 + 右 Aura Console 玻璃面板；底部 SCROLL 指示线，避免大屏 hero 下方空。
+- **Dock**：桌面端固定底部，向下滚动自动下滑隐藏、向上滚/回顶部再出现；<=980px 隐藏，避免遮挡正文。5 个渐变 icon + goo 水滴 + 指针水珠。
+- **组件修正**：暗色下 `.field__control` 改为暗玻璃底，`.seg__indicator` / `.tabs__indicator` 改半透明白，解决白底白字；`.price--hot` 允许 badge 溢出不被裁切。
+- 细节与断点见 `examples/README.md`。
+
 ## 浏览器兼容与降级
 - 支持 `backdrop-filter`（Chrome / Edge / Safari 16+）：启用玻璃模糊 / 折射。
 - 老版 Firefox / 不支持 `backdrop-filter`：`@supports` 自动退化为半透明纯色，布局不塌陷。
@@ -104,5 +112,5 @@ npm run preview    # http://localhost:4173
 - 页面启用只需两步：① 渲染 `#lg-distort` + `#lg-distort-soft` defs（React `<GlassDefs/>`）；② `:root{--lg-refract:url(#lg-distort);--lg-refract-soft:url(#lg-distort-soft)}`。缺 defs 时不设变量，默认 `blur()` 安全降级。
 - 色散：位移结果按 R/G/B 分离，R `+1.2px`、B `-1.2px`，`feBlend screen` 合成；soft 滤镜只位移不色散。
 - 暗色：`.on-dark` 已纳入 tokens 暗色作用域，组件层另有暗色 specular / hover / focus 覆盖。
-- Dock 单独强化：底色 `rgba(255,255,255,.14)` + 蓝/粉内晕 + 蓝色外光晕 + 112° 斜向镜面 + 冷暖色散边；详见 `references/design-spec.md` 第 10 节。
+- Dock 单独强化：底色 `rgba(255,255,255,.14)` + 蓝/粉内晕 + 蓝色外光晕 + 112° 斜向镜面 + 冷暖色散边；落地页 Dock 另加滚动自动隐藏；详见 `references/design-spec.md` 第 10 节。
 - 逐组件审计：`examples/skill-smoke/gallery.html`（14 个组件，computed backdrop 写入页面标题）；隔离折射证明：`examples/skill-smoke/_refract-check.html`（彩条 + 大字，对比真折射/soft/blur）。
