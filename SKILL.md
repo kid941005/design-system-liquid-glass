@@ -148,6 +148,15 @@ body{
 - 真折射需 SVG `feDisplacementMap`；纯 `backdrop-filter` 只能模糊+提亮，不能位移背景。
 - `backdrop-filter: url()` 已实测 Chromium；Safari/Firefox 未实测，预期忽略并走 `-webkit-backdrop-filter: blur()` 降级（**待核实**）。
 
+## 执行效率（减少 round trip）
+
+**原则：一次程序做尽可能多的事。** 把互不依赖的操作放进同一个 `Promise.all`；有依赖的调用作为同一程序里的第二个 `await`；不要为每个独立操作单独跑一个程序——那会被记为一次 round trip，浪费上下文与时间。
+
+- **并行**：独立的读文件 / 检查 / 截图 / 构建可以 `Promise.all([...])` 一起发；一次取回全部结果。
+- **串行**：有依赖的步骤仍在同一程序里顺序 `await`（先 `ops_stat` 拿 revision → 再 `ops_edit_file`；先写文件 → 再读回验证）。
+- **循环 / map 只算一个 dispatch site**：批量截图、批量扫描时在 plan 行写清预期形状（例：“并行截 4 个 section，再串行汇总”），不要用多次单操作程序堆出来。
+- **例外**：强依赖链、需要看结果决定下一步的操作、易失败的安装/推送，保持独立执行，便于定位失败点。
+
 ## 文件结构
 ```
 design-system-liquid-glass/
