@@ -131,7 +131,7 @@ html[data-theme="light"] .icon-moon{ display:none; }
 
 /* ---------- hero ---------- */
 .hero{ position:relative; z-index:1; display:grid; grid-template-columns:1.02fr .98fr;
-  gap:56px; align-items:center; padding:64px 0 120px; min-height:calc(100vh - 92px); }
+  gap:56px; align-items:center; padding-top:64px; padding-bottom:120px; min-height:calc(100vh - 92px); }
 .pill{ display:inline-flex; align-items:center; gap:7px; padding:6px 12px 6px 8px;
   border-radius:999px; font-size:12px; font-weight:600; color:var(--text-primary);
   background:var(--panel); border:1px solid var(--line);
@@ -167,7 +167,7 @@ html[data-theme="light"] .icon-moon{ display:none; }
     radial-gradient(40% 44% at 18% 78%,rgba(124,92,255,.42),transparent 72%),
     radial-gradient(34% 38% at 88% 86%,rgba(94,234,212,.30),transparent 70%);
   filter:blur(42px); pointer-events:none; }
-.console{ position:relative; padding:16px; border-radius:28px; overflow:hidden;
+.console{ position:relative; padding:16px; border-radius:28px; overflow:hidden; min-width:0;
   background:linear-gradient(155deg,rgba(255,255,255,.17),rgba(255,255,255,.055) 46%,rgba(255,255,255,.10));
   border:1px solid rgba(255,255,255,.24);
   -webkit-backdrop-filter:blur(26px) saturate(220%) brightness(1.06);
@@ -187,7 +187,7 @@ html[data-theme="light"] .icon-moon{ display:none; }
   font-size:10px; font-weight:700; letter-spacing:.12em; color:#5EEAD4;
   padding:4px 8px; border-radius:999px; background:rgba(94,234,212,.10); border:1px solid rgba(94,234,212,.22); }
 .live i{ width:5px; height:5px; border-radius:50%; background:#5EEAD4; box-shadow:0 0 10px #5EEAD4; animation:pulse 1.8s ease-in-out infinite; }
-.kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.kpis{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; min-width:0; }
 .kpi{ display:flex; flex-direction:column; gap:2px; padding:12px; border-radius:14px;
   background:var(--panel); border:1px solid var(--line); }
 .kpi__label{ font-size:10.5px; color:var(--muted); }
@@ -475,7 +475,7 @@ body:not(.js-ready) .reveal{ opacity:1; transform:none; }
 @media (max-width:720px){
   .wrap{ padding:0 18px; }
   .nav{ padding:0 10px 0 14px; gap:10px; }
-  .hero{ padding:44px 0 48px; }
+  .hero{ padding-top:44px; padding-bottom:48px; }
   .hero h1{ font-size:44px; }
   .lede{ font-size:15.5px; }
   .kpis{ gap:6px; }
