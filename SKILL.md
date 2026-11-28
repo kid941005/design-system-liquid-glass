@@ -97,6 +97,50 @@ body{
 - [ ] 不支持 backdrop-filter 时降级为半透明纯色，不塌陷。
 - [ ] `prefers-reduced-motion` 下关闭位移/动画。
 
+## Glass Lab 演示站标准（用户要“演示网站 / 能点能滚”时照做）
+
+当需求是“做一个演示网站，把这套玻璃效果和 Dock 都用上，能点能滚”时，不要只交一张静态首屏。按以下标准产出一个**零依赖单页 demo**；可直接以 `examples/lab/` 为母版。
+
+### 1. 页面骨架（必须齐全）
+- **固定玻璃 header**：品牌 / Liquid Glass 3.0 标记 / light-dark 切换 / GitHub；页面顶部有 2px 滚动进度条。
+- **Hero**：左侧大标题 + 说明 + 两个 CTA + 3 个参数指标；右侧玻璃 stage，内部包含一个 136px 可拖动折射透镜 `#lens` 与 2–3 张 LIVE 玻璃卡。
+- **Ticker 跑马灯**：REAL REFRACTION · SPECULAR HIGHLIGHT · EDGE DISPERSION · POINTER DROPLET · GLASS DOCK。
+- **#components 组件台**：Buttons / Input / Toggles（折射、色散两个开关）/ Tabs / Feedback（Toast + Modal）/ Segmented / Dock 说明 / 统计卡，至少 9 个 tile。
+- **#playground 实时调参**：blur / saturation / opacity / radius / brightness 五个滑杆 + 4 个 tint 色板 + 玻璃预览 + 实时 CSS 片段 + 复制/重置。
+- **#motion 动效**：HOVER / PRESS / FOCUS 三态示例 + 4 个时间 token 卡（fast/base/med/slow）。
+- **#about 使用说明**：按 defs → 变量 → 组件三层写清接入步骤，并放 GitHub / gallery / Aura 三个外链。
+- **收尾**：footer + 固定 5 项玻璃 Dock + Modal + Toast region + 顶部 SVG defs。
+
+### 2. 交互标准（每个都要真能用）
+- **可拖动折射透镜**：监听 stage 的 pointermove，按 clamp(指针 - half - 6, half + 6, 宽 - half - 6) 更新 left/top；pointerleave 回中心；透镜内必须是 url(#lg-distort) 真折射，不能只 blur。
+- **Tabs**：点击和左右方向键都可切换；.tabs__indicator 用 width = tab.offsetWidth、translateX(tab.offsetLeft) 平滑移动；面板用 hidden 切换。
+- **Segmented**：点击写容器 style="--i:n"，指示器由 CSS 变量驱动；按钮同步 aria-selected。
+- **Switch / Toggles**：折射开关切换 :root --lg-refract 为 url(#lg-distort) / blur(30px)；色散开关切到 #lg-distort-nodisp；状态写 data-on 与 aria-checked。
+- **Modal**：打开加 .overlay.is-open、aria-hidden=false、body.modal-open；焦点自动进首个输入框；支持 Esc、点遮罩、关闭按钮；提交做邮箱格式校验后 Toast 反馈。
+- **Toast**：最多同时 4 条，自动消失 + 进度条 + 点击关闭；#toastRegion 保持 aria-live="polite"。
+- **Dock**：5 个 button.dock__item[data-target]；点击 scrollIntoView({behavior, block:'start'})；滚动用 #top/#components/#playground/#motion/#about 的 getBoundingClientRect().top + scrollY 判断当前 section，同步 aria-current 与 --dock-active-x；hover 时指针水珠跟随（--dock-x）。
+- **Playground**：滑杆 input 事件实时写 --p-blur/--p-sat/--p-alpha/--p-radius/--p-bright/--p-tint 并更新右侧 CSS 文本；复制 CSS 优先 navigator.clipboard.writeText，被拒时自动选中 #cssOut 文本并提示按 Ctrl+C；重置恢复默认值。
+- **主题**：light/dark 写入 localStorage（如 glass-lab-theme）；所有玻璃、文字、表单、Dock、hover/focus 都要有暗色/浅色两套，不能只改 body 背景。
+- **滚动**：进度条按 window.scrollY / (scrollHeight - innerHeight) 更新；区块进入视口用 IntersectionObserver 加 .is-in，尊重 prefers-reduced-motion（该模式下平滑滚动改 auto、动画关闭）。
+
+### 3. 视觉标准（缺一即不合格）
+- 页面必须是 **fixed 多层 aurora**（蓝/粉/青/紫 radial + 网格），保证每个 section 的玻璃背后都有彩色可折射；不能只有 hero 有背景、下面全是黑底。
+- 所有可见玻璃的 computed backdrop-filter 必须是 url("#lg-distort") 或 url("#lg-distort-soft")，不是 blur(...)；小控件走 soft。
+- Dock 必须同时具备：.dock__active 选中水珠、.dock__droplet 指针水珠、--dock-active-x/--dock-x 跟手、顶部 1px 高光、±1.2px 冷暖色散边；不能只是普通半透明长条。
+- Hero 的透镜在彩色条纹/光斑上必须能看见弯折与色散；若透镜区域发黑，先补 stage 内高频彩条（repeating-linear-gradient + blur + 椭圆 mask），不要用纯黑背景硬撑。
+- 浅色主题下标题、正文、按钮、输入框、Dock 图标都要可读；玻璃不能变成灰白塑料片。
+- 390px 宽必须无横向溢出；Dock 宽度控制在 ~248px，不能遮挡主要操作按钮到无法点击。
+
+### 4. 验收清单（交付前逐条跑）
+- [ ] node --check examples/lab/lab.js 通过（若交付 JS）。
+- [ ] 浏览器 computed 检查：玻璃 tile / Dock 的 backdrop-filter 是 url(...)；Dock 阴影含 1.2px 与 -1.2px。
+- [ ] 实际点击 Tabs / Seg / Switch / Modal / Toast / 复制 / 重置 / 主题切换 / Dock 5 项，行为与状态正确。
+- [ ] Dock 点击后 scrollY 改变，且 aria-current 落在对应 section。
+- [ ] 390x844 下 innerWidth === scrollWidth，无横向滚动；Dock 固定底部且可点。
+- [ ] 页面首屏、组件区、Playground、浅色主题、手机端各截一张图复核。
+
+> 参考实现：`examples/lab/index.html`、`lab.css`、`lab.js`；接入只需拷贝顶部 SVG defs + `:root{--lg-refract/--lg-refract-soft}` 两段，再套用 `.glass/.card/.btn--glass` 等类，无需构建步骤。
+
 ## 关键约束
 - 颜色 / 圆角 / 阴影一律用 CSS 变量（tokens.css），禁止硬编码魔法值。
 - 交互三态齐全：hover / active / focus-visible；尊重 `prefers-reduced-motion`。
