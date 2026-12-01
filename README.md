@@ -109,7 +109,8 @@ npm run preview    # http://localhost:4173（Pilot: /pilot.html）
 - **响应式**：≤1120px 左侧栏变横向导航；≤900px hero/内容单列；≤640px 隐藏 workspace 块与搜索框、压紧 Dock 导航并单列统计，Hero 标题自动断行（隐藏强制 `<br>`），390px 无横向溢出。
 - 文件：`examples-react/pilot.html`、`src/pilot.jsx`、`src/pilot/PilotApp.jsx`、`src/pilot/pilot.css`；复用 `assets/tokens.css`、`assets/components.css`、`assets/ui.tsx`。
 
-![Pilot 工作区 · 桌面](examples-react/_preview-pilot.png)
+![Pilot 工作区 · 暗色](examples-react/_preview-pilot.png)
+![Pilot 工作区 · 亮色](examples-react/_preview-pilot-light.png)
 ![Pilot 工作区 · 移动端](examples-react/_preview-pilot-mobile.png)
 
 ## 浏览器兼容与降级
