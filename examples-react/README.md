@@ -35,8 +35,9 @@
 ## Pilot 工作区页面（应用型）
 - 目的：验证这套玻璃系统不只会做 landing page，还能直接构成真实 app 工作台。
 - 交互：侧栏与底部 Dock 点击平滑滚动并同步当前项；Tabs 概览/活动/设置；开关与 SegmentedControl；邀请 Modal（邮箱校验 + 权限 + Toast）；创建项目 Toast；亮暗主题切换（`data-theme`）。
-- 视觉：Hero 用 `.pilot-hero.glass` 单独覆盖高光/渐变，避免通用 `.glass` 暗色渐变糊成灰块；主区卡片用 `var(--lg-refract-soft)`，Dock 用 `var(--lg-refract)` + 色散边。
-- 响应式：≤1120px 左侧栏变横向；≤900px hero/内容单列；≤640px 隐藏 workspace 与搜索、压紧 Dock 导航并单列统计。
+- 视觉：Hero 是「壁纸舞台 + 漂浮玻璃板」——`#overview` 负责 14px 暖色壁纸边框与高对比底图，内层 `.pilot-hero.glass` 是烟灰玻璃（亮 rim .58/.98、inset bevel、±2px 冷暖色散、`var(--lg-refract)`），右下有悬浮玻璃 tabbar（`.hero-tabbar`，`#lg-distort-soft`）。全局玻璃统一中性烟灰填充、去掉噪点纹理、保留清晰顶缘；主区卡片用 `var(--lg-refract-soft)`，Dock 用 `var(--lg-refract)` + 色散边。
+- 参考：`0kzh/glisse`（MIT）的 SDF bevel / rim / 色散观感。我们没有直接 vendor 它的 60KB+ WebGL/JS，而是用 CSS 渐变 + 现有 SVG `#lg-distort` 做近似，保持零依赖、可复制；差异在边缘折射的物理精度与可调参数（见根 README 的兼容性说明）。
+- 响应式：≤1120px 左侧栏变横向；≤900px hero/内容单列；≤640px 隐藏 workspace 与搜索、压紧 Dock 导航并单列统计，Hero 标题自动断行。
 
 ## 状态管理（原"待补充"决定）
 选用 React 内置 useReducer + Context，无第三方状态库：状态集中、可预测，规模足够。

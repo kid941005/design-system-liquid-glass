@@ -85,7 +85,7 @@ function Avatar({ name, color = "#409CFF", size = 34 }) {
 }
 
 function Shell() {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState(() => (new URLSearchParams(window.location.search).get("theme") === "light" ? "light" : "dark"));
   const [tab, setTab] = useState("overview");
   const [section, setSection] = useState("overview");
   const [modalOpen, setModalOpen] = useState(false);
@@ -236,6 +236,11 @@ function Shell() {
                     <span className="hero-chip__icon"><Icon name="spark" size={16} /></span>
                     <span><b>Refraction 98%</b><small>Live WebGL fallback ready</small></span>
                   </Glass>
+                  <div className="hero-tabbar">
+                    <span className="hero-tabbar__item is-active"><Icon name="grid" size={17} />首页</span>
+                    <span className="hero-tabbar__item"><Icon name="search" size={17} />搜索</span>
+                    <span className="hero-tabbar__item"><Icon name="folder" size={17} />组件</span>
+                  </div>
                   <span className="hero-ring hero-ring--a" />
                   <span className="hero-ring hero-ring--b" />
                 </div>

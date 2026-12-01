@@ -208,14 +208,24 @@ button, input, textarea { font: inherit; }
 .pilot-hero__copy { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .pilot-hero h1 { margin: 12px 0 14px; font-size: clamp(34px, 4vw, 50px); line-height: 1.02; letter-spacing: -.045em; }
-.pilot-hero p { max-width: 540px; margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+.pilot-hero p { max-width: 540px; margin: 0; color: rgba(255, 255, 255, .82); font-size: 14px; line-height: 1.7; }
+.pilot-hero .eyebrow {
+  color: rgba(255, 255, 255, .92) !important;
+  padding: 5px 10px; border-radius: 999px;
+  background: rgba(20, 10, 18, .22);
+  border: 1px solid rgba(255, 255, 255, .26);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .30);
+}
+[data-theme="light"] .pilot-hero p { color: rgba(28, 22, 30, .78); }
+[data-theme="light"] .pilot-hero .eyebrow { color: rgba(30, 20, 26, .82) !important; background: rgba(255, 255, 255, .52); border-color: rgba(255, 255, 255, .80); text-shadow: none; }
 .pilot-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .pilot-hero__visual { position: relative; display: grid; place-items: center; min-height: 230px; }
 .hero-orb { position: absolute; border-radius: 50%; filter: blur(4px); opacity: .8; }
 .hero-orb--a { width: 190px; height: 190px; right: 18px; top: 12px; background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.82), rgba(64,156,255,.36) 30%, rgba(64,156,255,.02) 70%); box-shadow: 0 0 60px rgba(64,156,255,.35); animation: pilot-drift 11s ease-in-out infinite alternate; }
 .hero-orb--b { width: 86px; height: 86px; left: 8px; bottom: 16px; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.8), rgba(255,95,162,.4) 34%, rgba(255,95,162,.02) 70%); box-shadow: 0 0 34px rgba(255,95,162,.28); animation: pilot-drift 9s ease-in-out infinite alternate-reverse; }
 .hero-chip {
-  position: absolute; right: 6px; bottom: 2px; z-index: 2;
+  position: absolute; right: 0; top: -4px; z-index: 4;
   display: flex; align-items: center; gap: 10px; min-width: 214px;
   padding: 11px 14px; border-radius: 18px;
 }
@@ -223,6 +233,37 @@ button, input, textarea { font: inherit; }
 .hero-chip span:not(.hero-chip__icon) { display: grid; gap: 2px; }
 .hero-chip b { font-size: 11px; }
 .hero-chip small { color: var(--text-secondary); font-size: 9px; }
+.hero-tabbar {
+  position: absolute; left: 50%; bottom: -2px; z-index: 3;
+  display: flex; gap: 6px; padding: 8px; border-radius: 20px;
+  transform: translateX(-50%);
+  background-color: rgba(32, 26, 34, .40);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 52%, rgba(255, 255, 255, .10));
+  border: 1px solid rgba(255, 255, 255, .54);
+  -webkit-backdrop-filter: blur(12px) saturate(200%) brightness(1.06);
+          backdrop-filter: var(--lg-refract-soft) saturate(200%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(255, 255, 255, .10),
+    inset 1.2px 0 0 rgba(255, 70, 120, .10), inset -1.2px 0 0 rgba(0, 170, 255, .13),
+    0 14px 30px -14px rgba(0, 0, 0, .55);
+}
+.hero-tabbar__item {
+  min-width: 68px; display: grid; justify-items: center; gap: 3px;
+  padding: 8px 10px; border-radius: 13px; color: rgba(255, 255, 255, .78);
+  font-size: 9px; letter-spacing: .02em; transition: background .2s, color .2s;
+}
+.hero-tabbar__item.is-active {
+  color: #fff; background: rgba(255, 255, 255, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 8px rgba(0, 0, 0, .20);
+}
+[data-theme="light"] .hero-tabbar { background-color: rgba(250, 250, 253, .58); border-color: rgba(255, 255, 255, .92); }
+[data-theme="light"] .hero-tabbar__item { color: rgba(20, 28, 40, .62); }
+[data-theme="light"] .hero-tabbar__item.is-active { color: #111827; background: rgba(255, 255, 255, .72); }
+@media (max-width: 640px) {
+  .pilot-hero h1 { font-size: 30px !important; line-height: 1.08 !important; letter-spacing: -.035em !important; }
+  .pilot-hero h1 br { display: none; }
+  .pilot-hero p { font-size: 13px !important; }
+}
 .hero-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.20); }
 .hero-ring--a { width: 260px; height: 260px; right: 0; top: -14px; }
 .hero-ring--b { width: 330px; height: 330px; right: -34px; top: -48px; border-color: rgba(255,255,255,.08); }
@@ -363,4 +404,277 @@ button, input, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .pilot-blob, .hero-orb { animation: none; }
   .sidenav__item, .project-row, .pilot-hero { transition: none; }
+}
+
+/* ============================================================
+   Glisse-inspired optical pass — neutral smoked glass with a crisp
+   rim, real bevel shadow, and a high-frequency colourful backdrop so
+   the refraction map has something to bend. This layer intentionally
+   sits last and wins over the generic 3.0 gradients above.
+   ============================================================ */
+.pilot {
+  --p-glass-fill: rgba(18, 24, 34, .34);
+  --p-glass-fill-2: rgba(10, 15, 24, .12);
+  --p-glass-border: rgba(255, 255, 255, .23);
+  --p-glass-rim: rgba(255, 255, 255, .92);
+  --p-glass-inset-edge: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  --p-glass-shadow: 0 28px 64px -30px rgba(0, 0, 0, .86), 0 10px 28px -16px rgba(0, 0, 0, .52);
+}
+[data-theme="light"] .pilot {
+  --p-glass-fill: rgba(255, 255, 255, .58);
+  --p-glass-fill-2: rgba(255, 255, 255, .28);
+  --p-glass-border: rgba(12, 24, 44, .12);
+  --p-glass-rim: rgba(255, 255, 255, 1);
+  --p-glass-inset-edge: inset 0 0 0 1px rgba(12, 24, 44, .045);
+  --p-glass-shadow: 0 26px 50px -26px rgba(28, 46, 82, .42), 0 10px 24px -14px rgba(28, 46, 82, .24);
+}
+
+/* --- high-frequency wallpaper: the glass now has colour detail to bend --- */
+.pilot-aurora {
+  background:
+    radial-gradient(1000px 760px at 4% -12%, rgba(56, 106, 255, .30), transparent 62%),
+    radial-gradient(880px 680px at 98% -2%, rgba(255, 72, 138, .16), transparent 58%),
+    radial-gradient(760px 620px at 52% 112%, rgba(0, 208, 164, .10), transparent 64%),
+    linear-gradient(155deg, #060911 0%, #0b1222 48%, #060910 100%) !important;
+}
+.pilot-aurora::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  background: conic-gradient(from 202deg at 22% 20%,
+    rgba(255, 82, 32, .72), rgba(255, 42, 102, .58) 12%,
+    rgba(122, 78, 255, .58) 28%, rgba(0, 145, 255, .60) 44%,
+    rgba(0, 220, 176, .42) 58%, rgba(255, 188, 56, .46) 72%,
+    rgba(255, 82, 32, .72));
+  filter: blur(52px) saturate(1.1);
+  opacity: .20;
+  animation: pilot-drift 22s ease-in-out infinite alternate;
+}
+.pilot-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(112deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(22deg, rgba(255, 255, 255, .028) 0 1px, transparent 1px 38px);
+  -webkit-mask-image: radial-gradient(130% 95% at 50% 8%, #000 0%, rgba(0,0,0,.6) 46%, transparent 82%);
+          mask-image: radial-gradient(130% 95% at 50% 8%, #000 0%, rgba(0,0,0,.6) 46%, transparent 82%);
+  pointer-events: none;
+}
+[data-theme="light"] .pilot-aurora {
+  background:
+    radial-gradient(1000px 760px at 0% -10%, rgba(255, 128, 64, .16), transparent 62%),
+    radial-gradient(880px 680px at 100% 0%, rgba(255, 88, 158, .12), transparent 58%),
+    radial-gradient(760px 620px at 45% 110%, rgba(40, 158, 255, .10), transparent 66%),
+    linear-gradient(160deg, #e9eef7 0%, #f7f9fd 52%, #e6edf8 100%) !important;
+}
+[data-theme="light"] .pilot-aurora::before { opacity: .16; filter: blur(60px) saturate(1.05); }
+[data-theme="light"] .pilot-aurora::after {
+  background:
+    repeating-linear-gradient(112deg, rgba(20, 42, 90, .045) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(22deg, rgba(20, 42, 90, .025) 0 1px, transparent 1px 38px);
+}
+
+/* The hero is the one stage that sits on a real, high-contrast wallpaper,
+   exactly like Glisse's preview panel. The section paints the wallpaper;
+   the glass samples it, so the rim and dispersion have something to bend. */
+#overview {
+  position: relative;
+  overflow: hidden;
+  padding: 14px;
+  border-radius: 34px;
+  background:
+    radial-gradient(120% 110% at 78% 16%, rgba(255, 253, 246, .96) 0%, rgba(255, 224, 150, .74) 5%, rgba(255, 150, 54, .34) 14%, transparent 30%),
+    radial-gradient(120% 140% at 10% -8%, #ffcf6d 0%, #ff8a2e 14%, #ff4b1f 34%, rgba(255, 60, 20, 0) 62%),
+    radial-gradient(110% 130% at 96% 4%, #ff8a3a 0%, #e2204f 24%, rgba(200, 20, 80, 0) 58%),
+    radial-gradient(100% 140% at 84% 100%, #7d1240 0%, #3a0a2a 42%, rgba(20, 6, 24, 0) 74%),
+    linear-gradient(118deg, #ffb347 0%, #ff5a1f 22%, #c2185b 48%, #5a125e 72%, #140a1e 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 36px 74px -30px rgba(0, 0, 0, .72);
+  isolation: isolate;
+}
+#overview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(116deg,
+      rgba(255, 255, 255, .24) 0 2px, rgba(255, 255, 255, .02) 2px 9px,
+      rgba(0, 0, 0, .14) 9px 16px, transparent 16px 44px),
+    repeating-linear-gradient(24deg,
+      rgba(255, 255, 255, .10) 0 1px, transparent 1px 17px),
+    radial-gradient(circle at 22% 78%, rgba(0, 0, 0, .32) 0 5%, transparent 16%);
+  mix-blend-mode: overlay;
+  opacity: .26;
+  pointer-events: none;
+}
+[data-theme="light"] #overview {
+  background:
+    radial-gradient(120% 110% at 78% 16%, rgba(255, 255, 255, 1) 0%, rgba(255, 244, 210, .88) 5%, rgba(255, 196, 116, .36) 14%, transparent 30%),
+    radial-gradient(120% 140% at 10% -8%, #ffd88a 0%, #ffab54 16%, #ff8a58 38%, rgba(255, 150, 80, 0) 64%),
+    radial-gradient(110% 130% at 96% 4%, #ffb070 0%, #f06a88 26%, rgba(240, 120, 120, 0) 60%),
+    linear-gradient(118deg, #ffe0a8 0%, #ffb18c 24%, #e89ab8 48%, #b9a6e8 72%, #eef4ff 100%);
+}
+/* Warm light under the dock so the bottom glass reads as glass, not a grey bar. */
+.pilot::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  bottom: -220px;
+  width: min(1180px, 92vw);
+  height: 460px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(255, 126, 40, .58), rgba(255, 58, 118, .30) 40%,
+    rgba(0, 180, 220, .20) 64%, transparent 80%);
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+}
+[data-theme="light"] .pilot::after { opacity: .55; }
+
+.pilot-blob { filter: blur(42px) !important; opacity: .82 !important; }
+.pilot-blob--a { background: radial-gradient(circle at 34% 30%, rgba(92, 156, 255, .90), rgba(56, 94, 255, .24) 46%, transparent 70%) !important; }
+.pilot-blob--b { background: radial-gradient(circle at 36% 32%, rgba(255, 92, 158, .82), rgba(255, 62, 120, .22) 46%, transparent 70%) !important; }
+.pilot-blob--c { background: radial-gradient(circle at 38% 34%, rgba(255, 176, 70, .52), rgba(0, 208, 160, .18) 46%, transparent 72%) !important; }
+.pilot-grid {
+  opacity: .46 !important;
+  background-size: 48px 48px !important;
+  -webkit-mask-image: none !important;
+          mask-image: none !important;
+}
+[data-theme="light"] .pilot-grid { opacity: .34 !important; }
+
+/* --- neutral smoked glass + crisp bright rim + bevel --- */
+.pilot .glass,
+.pilot .card,
+.pilot .pilot-list,
+.pilot .pilot-side__glass,
+.pilot .pilot-top__inner,
+.pilot .tabs__list,
+.pilot .seg,
+.pilot .btn--glass,
+.pilot .field__control {
+  background-color: var(--p-glass-fill) !important;
+  background-image: linear-gradient(135deg,
+    rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .018) 48%, rgba(255, 255, 255, .055) 100%) !important;
+  border: 1px solid var(--p-glass-border) !important;
+  box-shadow:
+    inset 0 1px 0 var(--p-glass-rim),
+    var(--p-glass-inset-edge),
+    inset 0 -20px 30px -26px rgba(0, 0, 0, .50),
+    inset 2px 0 0 rgba(255, 64, 96, .045),
+    inset -2px 0 0 rgba(0, 170, 255, .085),
+    var(--p-glass-shadow) !important;
+  backdrop-filter: var(--lg-refract) saturate(172%) brightness(1.04) contrast(1.08) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(172%) brightness(1.04) contrast(1.08) !important;
+}
+.pilot .btn--glass,
+.pilot .field__control,
+.pilot .seg,
+.pilot .tabs__list {
+  background-color: rgba(20, 26, 36, .24) !important;
+  backdrop-filter: var(--lg-refract-soft) saturate(172%) brightness(1.04) contrast(1.08) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(172%) brightness(1.04) contrast(1.08) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .52),
+    var(--p-glass-inset-edge),
+    0 6px 16px -10px rgba(0, 0, 0, .42) !important;
+}
+[data-theme="light"] .pilot .glass,
+[data-theme="light"] .pilot .card,
+[data-theme="light"] .pilot .pilot-list,
+[data-theme="light"] .pilot .pilot-side__glass,
+[data-theme="light"] .pilot .pilot-top__inner,
+[data-theme="light"] .pilot .tabs__list,
+[data-theme="light"] .pilot .seg,
+[data-theme="light"] .pilot .btn--glass,
+[data-theme="light"] .pilot .field__control {
+  background-image: linear-gradient(135deg,
+    rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .18) 50%, rgba(255, 255, 255, .46) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 0 0 1px rgba(0, 0, 0, .035),
+    inset 0 -20px 30px -26px rgba(20, 40, 70, .16),
+    var(--p-glass-shadow) !important;
+}
+/* hero: a smoked glass slab floating on the wallpaper, wallpaper visible in the 14px frame */
+.pilot .pilot-hero.glass {
+  border-radius: 24px !important;
+  background-color: rgba(16, 10, 18, .34) !important;
+  background-image: linear-gradient(124deg,
+    rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .00) 26%,
+    rgba(255, 255, 255, .00) 64%, rgba(255, 255, 255, .08) 100%) !important;
+  border-color: rgba(255, 255, 255, .58) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .98),
+    inset 0 0 0 1px rgba(255, 255, 255, .16),
+    inset 0 0 80px rgba(255, 255, 255, .055),
+    inset 2px 0 0 rgba(255, 70, 120, .10),
+    inset -2px 0 0 rgba(0, 170, 255, .12),
+    0 28px 60px -28px rgba(0, 0, 0, .82) !important;
+}
+[data-theme="light"] .pilot .pilot-hero.glass {
+  background-color: rgba(255, 255, 255, .26) !important;
+  background-image: linear-gradient(120deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .18) 26%, rgba(255, 255, 255, .12) 62%, rgba(255, 255, 255, .56)) !important;
+  border-color: rgba(255, 255, 255, .86) !important;
+}
+/* soft specular, not a milky wash */
+.pilot .glass::before,
+.pilot .card::before {
+  opacity: .58 !important;
+  background:
+    radial-gradient(120% 92% at 20% -12%, rgba(255, 255, 255, .20), rgba(255, 255, 255, 0) 56%),
+    linear-gradient(122deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .02) 34%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .07) 100%) !important;
+  mix-blend-mode: screen;
+}
+.pilot .pilot-hero.glass::before {
+  opacity: .68 !important;
+  background:
+    radial-gradient(110% 82% at 16% -14%, rgba(255, 255, 255, .22), transparent 58%),
+    linear-gradient(130deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .01) 52%, rgba(255, 255, 255, .07)) !important;
+}
+.pilot .glass::after,
+.pilot .card::after {
+  opacity: .34 !important;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 13%),
+    radial-gradient(130% 65% at 50% 118%, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 58%) !important;
+  background-size: auto, auto !important;
+  mix-blend-mode: screen;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.pilot .pilot-hero.glass::after {
+  opacity: .92 !important;
+  background-image:
+    radial-gradient(520px 340px at var(--mx, 30%) var(--my, 16%), rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 64%),
+    linear-gradient(112deg, transparent 30%, rgba(255, 255, 255, .14) 40%, rgba(255, 255, 255, .02) 50%, transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 12%) !important;
+  background-size: auto, auto, auto !important;
+}
+
+/* dock: neutral smoked strip, bright top rim, deep drop */
+.pilot .dock {
+  background-color: rgba(54, 60, 72, .38) !important;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .06) 48%, rgba(255, 255, 255, .16) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .44) !important;
+  backdrop-filter: var(--lg-refract) saturate(190%) brightness(1.05) contrast(1.06) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.05) contrast(1.06) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .92),
+    inset 0 0 0 1px rgba(255, 255, 255, .10),
+    inset 0 -12px 20px -16px rgba(0, 0, 0, .58),
+    inset 2px 0 0 rgba(255, 64, 96, .06),
+    inset -2px 0 0 rgba(0, 170, 255, .10),
+    0 28px 56px -20px rgba(0, 0, 0, .66), 0 10px 26px -10px rgba(0, 0, 0, .44) !important;
+}
+[data-theme="light"] .pilot .dock {
+  background-color: rgba(248, 249, 252, .56) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(255, 255, 255, .42) 52%, rgba(255, 255, 255, .72)) !important;
+  border-color: rgba(0, 0, 0, .08) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(0, 0, 0, .04),
+    0 28px 56px -22px rgba(30, 48, 82, .38), 0 10px 26px -12px rgba(30, 48, 82, .22) !important;
 }

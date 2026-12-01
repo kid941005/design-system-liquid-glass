@@ -104,7 +104,9 @@ npm run preview    # http://localhost:4173（Pilot: /pilot.html）
 - **桌面三栏**：玻璃顶栏（搜索/通知/主题/邀请）+ 左侧工作区导航 + 主区 Hero/统计/项目列表/Tabs 工作区 + 右侧团队/状态卡；底部固定 5 项 Dock。
 - **能点**：侧栏与 Dock 导航切换并平滑滚动、Tabs 概览/活动/设置、开关与 SegmentedControl、邀请 Modal（邮箱校验 + 权限选择 + 成功 Toast）、创建项目 Toast、系统外观亮暗切换。
 - **能滚**：导航点击滚动到 `#overview / #projects / #insights / #team / #workspace`，sticky 顶栏偏移由 `.pilot-anchor{scroll-margin-top:92px}` 处理；Dock 当前项高亮。
-- **响应式**：≤1120px 左侧栏变横向导航；≤900px hero/内容单列；≤640px 隐藏 workspace 块与搜索框、压紧 Dock 导航并单列统计，390px 无横向溢出。
+- **光学玻璃观感（对照 `0kzh/glisse`）**：Hero 改为「壁纸舞台 + 漂浮玻璃板」——`#overview` 铺高对比暖色壁纸并留 14px 壁纸边框，内层 `.pilot-hero.glass` 用烟灰填充 + 亮 rim（.58/.98）+ inset bevel + ±2px 冷暖色散 + `var(--lg-refract)`；右下新增悬浮玻璃 tabbar（`.hero-tabbar`，`#lg-distort-soft` + 顶部白 rim），像 glisse 的悬浮玻璃控件。全局玻璃去掉噪点纹理、统一中性烟灰填充和更清晰顶缘。
+- **双主题**：`?theme=light` 即 glisse 式亮色工作台（白壳 + 灰玻璃 + 暖壁纸），默认暗色；两套都用同一批 SVG 滤镜，不额外依赖。
+- **响应式**：≤1120px 左侧栏变横向导航；≤900px hero/内容单列；≤640px 隐藏 workspace 块与搜索框、压紧 Dock 导航并单列统计，Hero 标题自动断行（隐藏强制 `<br>`），390px 无横向溢出。
 - 文件：`examples-react/pilot.html`、`src/pilot.jsx`、`src/pilot/PilotApp.jsx`、`src/pilot/pilot.css`；复用 `assets/tokens.css`、`assets/components.css`、`assets/ui.tsx`。
 
 ![Pilot 工作区 · 桌面](examples-react/_preview-pilot.png)
