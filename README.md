@@ -107,6 +107,9 @@ npm run preview    # http://localhost:4173（Pilot: /pilot.html）
 - **响应式**：≤1120px 左侧栏变横向导航；≤900px hero/内容单列；≤640px 隐藏 workspace 块与搜索框、压紧 Dock 导航并单列统计，390px 无横向溢出。
 - 文件：`examples-react/pilot.html`、`src/pilot.jsx`、`src/pilot/PilotApp.jsx`、`src/pilot/pilot.css`；复用 `assets/tokens.css`、`assets/components.css`、`assets/ui.tsx`。
 
+![Pilot 工作区 · 桌面](examples-react/_preview-pilot.png)
+![Pilot 工作区 · 移动端](examples-react/_preview-pilot-mobile.png)
+
 ## 浏览器兼容与降级
 - 支持 `backdrop-filter`（Chrome / Edge / Safari 16+）：启用玻璃模糊 / 折射。
 - 老版 Firefox / 不支持 `backdrop-filter`：`@supports` 自动退化为半透明纯色，布局不塌陷。
