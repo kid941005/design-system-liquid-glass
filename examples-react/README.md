@@ -8,6 +8,7 @@
 - npm run dev       开发服务器 http://localhost:5173
 - npm run build     产出 dist/（本机实测 407 modules，无报错）
 - npm run preview   预览构建产物 http://localhost:4173
+- Pilot 页面：dev 下 http://localhost:5173/pilot.html；build/preview 后 http://localhost:4173/pilot.html
 
 ## 目录与职责
 - index.html                 入口，挂载 #root
@@ -26,6 +27,16 @@
 - src/components/ui/Segmented.jsx / Switch.jsx  framer layoutId 药丸指示器 + 弹簧开关
 - src/styles/liquid.css       真玻璃层与组件覆盖（.lg / .lg--fallback / .lg__glare / .refract / .segx / .swx）
 - 复用技能资产：../../assets/tokens.css、../../assets/components.css、../../examples/landing.css
+- pilot.html                 应用型 Pilot 入口（Nova 工作区）
+- src/pilot.jsx              Pilot React 入口（挂载 #root）
+- src/pilot/PilotApp.jsx     工作区外壳：顶栏/侧栏/Hero/统计/项目/Tabs/团队卡/Dock/Modal/Toast
+- src/pilot/pilot.css        Pilot 专属布局与响应式（1120/900/640），复用 ui.tsx 的 Glass/Button/Input/Card/Switch/SegmentedControl/Tabs/Modal/Toast/Dock
+
+## Pilot 工作区页面（应用型）
+- 目的：验证这套玻璃系统不只会做 landing page，还能直接构成真实 app 工作台。
+- 交互：侧栏与底部 Dock 点击平滑滚动并同步当前项；Tabs 概览/活动/设置；开关与 SegmentedControl；邀请 Modal（邮箱校验 + 权限 + Toast）；创建项目 Toast；亮暗主题切换（`data-theme`）。
+- 视觉：Hero 用 `.pilot-hero.glass` 单独覆盖高光/渐变，避免通用 `.glass` 暗色渐变糊成灰块；主区卡片用 `var(--lg-refract-soft)`，Dock 用 `var(--lg-refract)` + 色散边。
+- 响应式：≤1120px 左侧栏变横向；≤900px hero/内容单列；≤640px 隐藏 workspace 与搜索、压紧 Dock 导航并单列统计。
 
 ## 状态管理（原"待补充"决定）
 选用 React 内置 useReducer + Context，无第三方状态库：状态集中、可预测，规模足够。

@@ -7,7 +7,7 @@
 - **玻璃效果分层**：`@supports` 降级（不支持 backdrop-filter 时退半透明纯色）；进阶「真折射」用 SVG `feTurbulence + feDisplacementMap` 扭曲背后画面，非单纯模糊。
 - **Dock 液态玻璃**：`.dock` 统一为液态玻璃 + goo 水滴融合（每图标水珠、选中水珠、指针水珠），支持真折射与降级；React 组件与原生示例行为一致。
 - **组件代码**：React（顶部含 "use client"）实现 Button / Input / Card / Switch / SegmentedControl / Modal / Toast / Tabs / Dock；另附 Vue / 原生替换说明。
-- **三套 Demo**：静态落地页（零依赖，dark-first Aurora，含真折射 Dock）+ **Glass Lab 交互演示站**（可拖动折射透镜、实时调参、滚动联动 Dock）+ React + Vite + framer-motion 交互版（真实折射 + 水滴融合 Dock）。
+- **四套 Demo**：静态落地页（零依赖，dark-first Aurora，含真折射 Dock）+ **Glass Lab 交互演示站**（可拖动折射透镜、实时调参、滚动联动 Dock）+ React + Vite + framer-motion 交互版（真实折射 + 水滴融合 Dock）+ **React 应用型 Pilot 工作区**（Nova 工作台：侧栏+Dock 导航、Tabs、设置、邀请 Modal、Toast、亮暗切换）。
 - **资源清单**：references/resources.md 汇总经核查许可证的开源 UI 库 / 模板 / design skill，标注许可证与「待核实」项。
 
 ## 目录结构
@@ -28,9 +28,10 @@ design-system-liquid-glass/
 │  ├─ lab/                      # Glass Lab 交互演示站（透镜/调参/Dock）
 │  └─ skill-smoke/              # 最小强玻璃样板 + gallery 审计页
 └─ examples-react/              # React + Vite + framer-motion 交互 demo
-   ├─ index.html / package.json / vite.config.js
+   ├─ index.html / pilot.html / package.json / vite.config.js
    ├─ src/
    │  ├─ main.jsx / App.jsx / styles/liquid.css
+   │  ├─ pilot.jsx / pilot/{PilotApp.jsx, pilot.css}   # Nova 应用型 Pilot 工作区
    │  ├─ state/app-state.jsx
    │  ├─ liquid/{GlassFilterDefs,LiquidGlass}.jsx, useLiquidSupport.js
    │  └─ components/{Nav,Hero,RefractionDemo,Features,WorkflowTabs,Pricing,CTA,Footer,Dock,Modal,Toasts}.jsx, ui/{Segmented,Switch}.jsx
@@ -68,9 +69,9 @@ cd examples && python -m http.server 8080     # 浏览器访问 http://localhost
 # React 交互版
 cd examples-react
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173（Pilot: /pilot.html）
 npm run build      # 产物 dist/
-npm run preview    # http://localhost:4173
+npm run preview    # http://localhost:4173（Pilot: /pilot.html）
 ```
 
 ## 预览
@@ -97,6 +98,14 @@ npm run preview    # http://localhost:4173
 - **滚动联动 Dock**：5 项固定底部 Dock，滚动时高亮当前 section（`--dock-active-x` 平滑跟手），hover 有指针水珠与 goo 融合，点击平滑滚动。
 - **主题与响应式**：右上角切换 light/dark（写入 localStorage），支持 `?theme=light` 截图；1100/980/640/390 断点，移动端单列且无横向溢出。
 - 细节见 `examples/lab/README.md`。
+
+## React 应用型 Pilot（Nova 工作区）
+`examples-react/pilot.html` 把组件放进一个真实的 app 外壳，用来验证玻璃系统在「工作台」场景里是否成立：
+- **桌面三栏**：玻璃顶栏（搜索/通知/主题/邀请）+ 左侧工作区导航 + 主区 Hero/统计/项目列表/Tabs 工作区 + 右侧团队/状态卡；底部固定 5 项 Dock。
+- **能点**：侧栏与 Dock 导航切换并平滑滚动、Tabs 概览/活动/设置、开关与 SegmentedControl、邀请 Modal（邮箱校验 + 权限选择 + 成功 Toast）、创建项目 Toast、系统外观亮暗切换。
+- **能滚**：导航点击滚动到 `#overview / #projects / #insights / #team / #workspace`，sticky 顶栏偏移由 `.pilot-anchor{scroll-margin-top:92px}` 处理；Dock 当前项高亮。
+- **响应式**：≤1120px 左侧栏变横向导航；≤900px hero/内容单列；≤640px 隐藏 workspace 块与搜索框、压紧 Dock 导航并单列统计，390px 无横向溢出。
+- 文件：`examples-react/pilot.html`、`src/pilot.jsx`、`src/pilot/PilotApp.jsx`、`src/pilot/pilot.css`；复用 `assets/tokens.css`、`assets/components.css`、`assets/ui.tsx`。
 
 ## 浏览器兼容与降级
 - 支持 `backdrop-filter`（Chrome / Edge / Safari 16+）：启用玻璃模糊 / 折射。

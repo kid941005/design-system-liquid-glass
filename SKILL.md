@@ -173,10 +173,12 @@ design-system-liquid-glass/
 │  ├─ index.html / landing.css / landing.js / README.md   # Aura 落地页
 │  ├─ lab/              # Glass Lab 交互演示站（透镜/调参/Dock）
 │  └─ skill-smoke/      # 最小强玻璃样板 + gallery 审计页
-└─ examples-react/      # React + Vite + framer-motion 真折射交互 demo
+└─ examples-react/      # React + Vite + framer-motion 真折射交互 demo + 应用型 Pilot
+   ├─ pilot.html / src/pilot.jsx / src/pilot/{PilotApp.jsx,pilot.css}
    └─ src/… / README.md
 ```
 
 ## 示例 Demo
 - `examples/`：零依赖 dark-first Aurora 落地页（真折射 Dock、滚动自动隐藏、light 主题），直接打开 `index.html`；`examples/lab/` 是能点能滚的 Glass Lab 演示站（可拖动折射透镜、实时调参、滚动联动 Dock）；`examples/skill-smoke/index.html` 是仅用 tokens+components 拼出的最小强玻璃样板，可直接对照。
 - `examples-react/`：React + Vite + framer-motion 交互版，含真实折射、可拖动透镜、Dock 水滴融合、模态/Toast/Tabs/价格切换；`npm i && npm run dev`，详见其 README。
+- `examples-react/pilot.html`：应用型 Pilot（Nova 工作区），把玻璃组件放进真实 app 外壳——玻璃顶栏/侧栏导航/主区 Hero+统计+项目列表/Tabs 工作区/团队卡/底部 Dock/邀请 Modal/Toast，支持亮暗切换、导航点击平滑滚动、390px 响应式；是“落地到项目”时最接近成品的参考。
