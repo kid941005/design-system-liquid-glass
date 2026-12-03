@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Optics Lab · Liquid Glass 4.0</title>
+    <link rel="stylesheet" href="../../assets/tokens.css" />
+    <link rel="stylesheet" href="../../assets/components.css" />
+    <link rel="stylesheet" href="./optics-lab.css" />
+  </head>
+  <body>
+    <svg class="lg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="lg-distort" x="-25%" y="-25%" width="150%" height="150%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="7" result="turb" />
+          <feGaussianBlur in="turb" stdDeviation="2.2" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="disp" />
+          <feColorMatrix in="disp" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feOffset in="r" dx="1.2" dy="0" result="r2" />
+          <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+          <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+          <feOffset in="b" dx="-1.2" dy="0" result="b2" />
+          <feBlend in="r2" in2="g" mode="screen" result="rg" />
+          <feBlend in="rg" in2="b2" mode="screen" />
+        </filter>
+        <filter id="lg-distort-soft" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="5" result="turb" />
+          <feGaussianBlur in="turb" stdDeviation="1.4" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <canvas id="bg"></canvas>
+
+    <header class="hud glass glass--regular glass--refract" id="hud">
+      <div class="hud__brand"><span class="hud__mark"></span> Optics Lab <small>Liquid Glass 4.0</small></div>
+      <div class="hud__stats">
+        <span class="hud__stat">engine <b id="hud-engine">…</b></span>
+        <span class="hud__stat">drawn <b id="hud-drawn">…</b></span>
+        <span class="hud__stat">FPS <b id="hud-fps">–</b></span>
+        <span class="hud__stat" id="hud-backdrop">backdrop-filter …</span>
+        <span class="hud__stat" id="hud-webgl">WebGL …</span>
+      </div>
+      <div class="hud__controls">
+        <div class="hud__group" id="bg-switch">
+          <button type="button" data-bg="stripes" class="hud__btn is-on">Stripes</button>
+          <button type="button" data-bg="checker" class="hud__btn">Checker</button>
+          <button type="button" data-bg="aurora" class="hud__btn">Aurora</button>
+        </div>
+        <button type="button" id="refract-toggle" class="hud__btn is-on">Refraction: on</button>
+        <button type="button" id="reset" class="hud__btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="panel" data-engine="css">
+        <div class="panel__surface"></div>
+        <div class="panel__cross"></div>
+        <div class="panel__handle"><span class="panel__dot"></span><span class="panel__tag">CSS · backdrop-filter</span></div>
+        <div class="panel__label">CSS</div>
+      </section>
+
+      <section class="panel" data-engine="drawn">
+        <canvas class="drawn-canvas"></canvas>
+        <div class="panel__cross"></div>
+        <div class="panel__handle"><span class="panel__dot"></span><span class="panel__tag">Drawn · WebGL</span></div>
+        <div class="panel__label">Drawn</div>
+        <div class="panel__fallback" hidden></div>
+      </section>
+
+      <section class="panel" data-engine="frost">
+        <div class="panel__surface panel__surface--frost"></div>
+        <div class="panel__cross"></div>
+        <div class="panel__handle"><span class="panel__dot"></span><span class="panel__tag">Frost · 无折射</span></div>
+        <div class="panel__label">Frost</div>
+      </section>
+    </main>
+
+    <script type="module" src="./optics-lab.js"></script>
+  </body>
+</html>

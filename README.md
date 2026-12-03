@@ -7,7 +7,7 @@
 - **玻璃效果分层**：`@supports` 降级（不支持 backdrop-filter 时退半透明纯色）；进阶「真折射」用 SVG `feTurbulence + feDisplacementMap` 扭曲背后画面，非单纯模糊。
 - **Dock 液态玻璃**：`.dock` 统一为液态玻璃 + goo 水滴融合（每图标水珠、选中水珠、指针水珠），支持真折射与降级；React 组件与原生示例行为一致。
 - **组件代码**：React（顶部含 "use client"）实现 Button / Input / Card / Switch / SegmentedControl / Modal / Toast / Tabs / Dock；另附 Vue / 原生替换说明。
-- **四套 Demo**：静态落地页（零依赖，dark-first Aurora，含真折射 Dock）+ **Glass Lab 交互演示站**（可拖动折射透镜、实时调参、滚动联动 Dock）+ React + Vite + framer-motion 交互版（真实折射 + 水滴融合 Dock）+ **React 应用型 Pilot 工作区**（Nova 工作台：侧栏+Dock 导航、Tabs、设置、邀请 Modal、Toast、亮暗切换）。
+- **六套 Demo**：静态落地页（零依赖，dark-first Aurora，含真折射 Dock）+ **Glass Lab 交互演示站**（可拖动折射透镜、实时调参、滚动联动 Dock）+ React + Vite + framer-motion 交互版（真实折射 + 水滴融合 Dock）+ **React 应用型 Pilot 工作区**（Nova 工作台：侧栏+Dock 导航、Tabs、设置、邀请 Modal、Toast、亮暗切换）+ **React 文档站（dogfood）** + **Optics Lab 三引擎实验台**。
 - **资源清单**：references/resources.md 汇总经核查许可证的开源 UI 库 / 模板 / design skill，标注许可证与「待核实」项。
 
 ## 目录结构
@@ -20,15 +20,19 @@ design-system-liquid-glass/
 │  ├─ design-spec.md            # 配色/字号/间距/圆角/阴影/动效/玻璃参数/跨框架/兼容性
 │  └─ resources.md              # 开源资源清单（项目/链接/技术栈/许可证/适用场景/移植难度）
 ├─ assets/
-│  ├─ tokens.css                # 亮/暗色 token、--dur-* / --ease-*
-│  ├─ components.css            # .glass/.btn/.field/.card/.switch/.seg/.overlay.modal/.toast/.tabs/.dock + @supports 降级
-│  └─ ui.tsx                    # React 组件源码（19 个导出）
+│  ├─ tokens.css                # 亮/暗色 token、4.0 语义 token、--dur-* / --ease-*
+│  ├─ components.css            # .glass/.btn/.field/.card/.switch/.seg/.overlay.modal/.toast/.tabs/.dock + 4.0 光学层 + 无障碍降级
+│  ├─ ui.tsx                    # React 组件源码（含 Dialog / 语义 variant）
+│  ├─ motion.ts                 # spring / usePress / useHold 动效物理
+│  ├─ glass-optics.js / .d.ts   # 三级光学引擎（css / WebGL drawn / frost）
+│  └─ index.ts / styles.css     # 包入口与聚合样式（tokens + components）
 ├─ examples/                    # 静态 demo（HTML/CSS/JS，开箱即看）
 │  ├─ index.html / landing.css / landing.js / README.md   # Aura 落地页
 │  ├─ lab/                      # Glass Lab 交互演示站（透镜/调参/Dock）
+│  ├─ optics-lab/               # 4.0 三引擎实验台（CSS / WebGL Drawn / Frost 并排）
 │  └─ skill-smoke/              # 最小强玻璃样板 + gallery 审计页
 └─ examples-react/              # React + Vite + framer-motion 交互 demo
-   ├─ index.html / pilot.html / package.json / vite.config.js
+   ├─ index.html / pilot.html / docs.html / package.json / vite.config.js
    ├─ src/
    │  ├─ main.jsx / App.jsx / styles/liquid.css
    │  ├─ pilot.jsx / pilot/{PilotApp.jsx, pilot.css}   # Nova 应用型 Pilot 工作区
@@ -71,7 +75,11 @@ cd examples-react
 npm install
 npm run dev        # http://localhost:5173（Pilot: /pilot.html）
 npm run build      # 产物 dist/
-npm run preview    # http://localhost:4173（Pilot: /pilot.html）
+npm run preview    # http://localhost:4173（Pilot: /pilot.html，Docs: /docs.html）
+
+# 4.0 文档站 / 光学实验台
+# docs:       http://localhost:4173/docs.html（build/preview 后）
+# optics lab: http://localhost:8080/optics-lab/index.html（examples 静态服务器）
 ```
 
 ## 预览
@@ -113,6 +121,11 @@ npm run preview    # http://localhost:4173（Pilot: /pilot.html）
 ![Pilot 工作区 · 亮色](examples-react/_preview-pilot-light.png)
 ![Pilot 工作区 · 移动端](examples-react/_preview-pilot-mobile.png)
 
+## 文档站与光学实验台（4.0 dogfood）
+- **文档站** `examples-react/docs.html`：玻璃 Sidebar + 悬浮 Toolbar，6 个章节真实渲染本仓库组件；每个 demo 可切 Preview / Code 并复制，5 种壁纸（aurora/sunset/ocean/stripes/plain）实时切换，plain 会明确提示「纯色背景不可读」，支持 `?theme=light`。
+- **光学实验台** `examples/optics-lab/index.html`：canvas 高频彩条背景上并排 CSS / Drawn(WebGL) / Frost 三块面板，可拖动、可切背景，HUD 显示 engine / backdrop-filter / WebGL / FPS；CSS 面板是 `backdrop-filter:url(#lg-distort)` 真折射，Drawn 是 WebGL 采样源纹理，Frost 是无折射兜底。
+- 两者都只引 `assets/tokens.css` + `assets/components.css` + 4.0 源码，没有额外运行时依赖。
+
 ## 浏览器兼容与降级
 - 支持 `backdrop-filter`（Chrome / Edge / Safari 16+）：启用玻璃模糊 / 折射。
 - 老版 Firefox / 不支持 `backdrop-filter`：`@supports` 自动退化为半透明纯色，布局不塌陷。
@@ -140,3 +153,14 @@ npm run preview    # http://localhost:4173（Pilot: /pilot.html）
 - 暗色：`.on-dark` 已纳入 tokens 暗色作用域，组件层另有暗色 specular / hover / focus 覆盖。
 - Dock 单独强化：底色 `rgba(255,255,255,.14)` + 蓝/粉内晕 + 蓝色外光晕 + 112° 斜向镜面 + 冷暖色散边；落地页 Dock 另加滚动自动隐藏；详见 `references/design-spec.md` 第 10 节。
 - 逐组件审计：`examples/skill-smoke/gallery.html`（14 个组件，computed backdrop 写入页面标题）；隔离折射证明：`examples/skill-smoke/_refract-check.html`（彩条 + 大字，对比真折射/soft/blur）。
+
+## Liquid Glass 4.0（可执行 Skill：类契约 / 三级光学 / 规则与 eval）
+- **SKILL.md 瘦身 + 规则拆分**：SKILL.md 只保留 4 条原则 + Critical Rules 表 + 最短工作流 + 验收清单；细节拆到 `rules/{glass,composition,styling,accessibility,motion,optics,demo-site}.md`，组件逐节说明在 `components.md`。
+- **背板契约 = CSS 类**：`.glass` / `.glass--regular` / `.glass--clear` / `.glass--strong`；不再有 `data-lg-backdrop` / `data-lg-glass`（写了不生效）。React `<Glass variant="regular|clear|strong">`（旧 `intensity` 兼容）。
+- **4.0 语义 token 层**：`--lg-surface* / --lg-tint* / --lg-rim* / --lg-frost* / --lg-blur-* / --lg-sat-base / --lg-bright-base / --lg-radius / --lg-bezel-width / --lg-edge-width / --lg-dispersion / --lg-refract-index / --lg-pointer-x/-y`，放在 `:where(:root)` 低 specificity 层，主题覆盖无需 `!important`。
+- **三级光学引擎**（`assets/glass-optics.js` + `.d.ts`）：`css`（backdrop-filter url 滤镜，Chromium 实测）→ `drawn`（WebGL 采样源纹理，Safari 等）→ `frost`（磨砂兜底）。`resolveEngine()` 返回 `'css'|'drawn'|'frost'`，`createGlassBackdrop()` 无 WebGL 时返回 frost。性能降级用 `data-lg-refraction="off"`。
+- **动效**（`assets/motion.ts`）：`springStep / useSpring / usePress / useHold / prefersReducedMotion`；按压 `[data-press="true"]` + `--lg-press-scale` + `--lg-x/--lg-y` 指针高光；reduced-motion 立即落位。
+- **Modal → 原生 `<dialog>`**：`.lg-dialog` + `::backdrop` + `.lg-glass-backdrop/.lg-drawn`；React `<Dialog title description>`（`aria-labelledby/describedby` + 焦点陷阱 + Esc + 焦点还原）。
+- **可执行 eval**：`evals/evals.json` 含 6 个（hero 页 / settings 面板 / 删除 Dialog / dashboard+Dock / glass over image / 移动端），每个有 `prompt / expected_output / expectations`。
+- **dogfood 文档站 + 光学实验台**：`examples-react/docs.html`（glass Sidebar/Toolbar、Preview/Code、5 壁纸）与 `examples/optics-lab/index.html`（CSS/Drawn/Frost 三面板、canvas 高频背景、HUD/FPS）。
+- **可发布打包**：`package.json` 4.0.0（ESM+CJS+d.ts，exports `.` / `./ui` / 三份 CSS），`tsdown.config.ts` 双入口，`npm test` 12 项、`npm run check` 契约检查、`npm run build` 通过；`files` 含 dist/assets/rules/evals/SKILL.md/components.md/README.md。

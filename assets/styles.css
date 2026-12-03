@@ -1,0 +1,5 @@
+/* Liquid Glass 4.0 — aggregated stylesheet entry.
+   Import this single file to pull in tokens + components.
+   (CSS is shipped as static assets, not bundled by the JS build.) */
+@import './tokens.css';
+@import './components.css';

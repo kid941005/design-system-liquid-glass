@@ -552,3 +552,247 @@
 .on-dark .field__control:hover{ background-color: rgba(255,255,255,.10); background-image: var(--lg-specular-dark); }
 .on-dark .field__control:focus-within{ background-color: rgba(255,255,255,.14); border-color: var(--accent); }
 .on-dark .card--interactive:hover{ background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.10)); }
+
+/* ============================================================
+   Liquid Glass 4.0 — 核心材质增强层（追加，不覆盖 3.0）
+   1) 材质分级：.glass--clear / .glass--regular / .glass--strong
+   2) 性能降级：[data-lg-refraction="off"] 退 blur，保 frost/tint/rim
+   3) 原生模态：.lg-dialog（<dialog>）+ ::backdrop
+   4) 绘制层：.lg-glass-backdrop / .lg-drawn（WebGL 光学引擎挂载点）
+   5) 交互玻璃：--lg-x/--lg-y 指针高光 + [data-press] 按压形变
+   6) 无障碍：prefers-reduced-transparency / contrast / forced-colors
+   说明：只增不改，旧类名与 3.0 效果原样保留。
+   ============================================================ */
+
+/* ---------- 4.0-1 材质分级（基础 .glass ≡ regular） ---------- */
+.glass, .card, .lg-dialog{ --lg-frost-current: var(--lg-frost, rgba(255,255,255,.55)); }
+
+.glass--regular{
+  --lg-frost-current: var(--lg-frost, rgba(255,255,255,.55));
+}
+.glass--clear{
+  --lg-frost-current: rgba(255,255,255,.22);
+  background: linear-gradient(135deg,
+      rgba(255,255,255,.18) 0%, rgba(255,255,255,.06) 40%,
+      rgba(255,255,255,.03) 64%, rgba(255,255,255,.12) 100%);
+  border-color: rgba(255,255,255,.42);
+  -webkit-backdrop-filter: var(--lg-refract-soft) saturate(185%) brightness(1.04);
+          backdrop-filter: var(--lg-refract-soft) saturate(185%) brightness(1.04);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.80),
+    inset 0 0 0 1px rgba(255,255,255,.16),
+    var(--lg-shadow, 0 26px 60px -22px rgba(8,12,20,.42), 0 6px 18px rgba(8,12,20,.20));
+}
+.glass--strong{
+  --lg-frost-current: rgba(255,255,255,.72);
+  background: linear-gradient(135deg,
+      rgba(255,255,255,.46) 0%, rgba(255,255,255,.20) 36%,
+      rgba(255,255,255,.12) 58%, rgba(255,255,255,.32) 100%);
+  border-color: rgba(255,255,255,.72);
+  -webkit-backdrop-filter: var(--lg-refract) saturate(220%) brightness(1.08);
+          backdrop-filter: var(--lg-refract) saturate(220%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,1),
+    inset 0 0 0 1px rgba(255,255,255,.34),
+    inset 0 -26px 42px -30px rgba(255,255,255,.42),
+    inset 1px 0 0 rgba(255,80,120,.06),
+    inset -1px 0 0 rgba(0,170,255,.09),
+    var(--lg-shadow, 0 26px 60px -22px rgba(8,12,20,.42), 0 6px 18px rgba(8,12,20,.20));
+}
+/* 深色 / on-dark 下的分级回退 */
+[data-theme="dark"] .glass--clear, .dark .glass--clear, .on-dark .glass--clear{
+  --lg-frost-current: rgba(28,34,48,.30);
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03) 60%, rgba(255,255,255,.07));
+  border-color: rgba(255,255,255,.12);
+}
+[data-theme="dark"] .glass--strong, .dark .glass--strong, .on-dark .glass--strong{
+  --lg-frost-current: rgba(40,48,66,.80);
+  background: linear-gradient(135deg,
+      rgba(255,255,255,.24) 0%, rgba(255,255,255,.10) 40%,
+      rgba(255,255,255,.05) 62%, rgba(255,255,255,.16) 100%);
+  border-color: rgba(255,255,255,.22);
+}
+
+/* ---------- 4.0-2 性能降级：退 blur，但保留 frost / tint / rim ---------- */
+.glass[data-lg-refraction="off"],
+.card[data-lg-refraction="off"],
+.btn--glass[data-lg-refraction="off"],
+.field__control[data-lg-refraction="off"],
+.seg[data-lg-refraction="off"],
+.tabs__list[data-lg-refraction="off"],
+.toast[data-lg-refraction="off"],
+.modal[data-lg-refraction="off"],
+.dock[data-lg-refraction="off"],
+.lg-dialog[data-lg-refraction="off"]{
+  -webkit-backdrop-filter: none !important;
+          backdrop-filter: none !important;
+  /* 无 blur 时用 frost 填充保证可读；tint 渐变与 rim 阴影保持不变 */
+  background-color: var(--lg-frost-current, var(--lg-frost, rgba(255,255,255,.55)));
+}
+[data-theme="dark"] .glass[data-lg-refraction="off"],
+.dark .glass[data-lg-refraction="off"],
+.on-dark .glass[data-lg-refraction="off"],
+[data-theme="dark"] .card[data-lg-refraction="off"],
+.dark .card[data-lg-refraction="off"],
+[data-theme="dark"] .lg-dialog[data-lg-refraction="off"]{
+  background-color: rgba(28,34,48,.86);
+}
+
+/* ---------- 4.0-3 原生模态：.lg-dialog（<dialog>）+ ::backdrop ---------- */
+.lg-dialog{
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(520px, calc(100vw - 32px));
+  max-width: 520px;
+  max-height: min(86vh, 760px);
+  padding: 24px;
+  color: var(--text-primary);
+  border: 1px solid rgba(255,255,255,.58);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg,
+      rgba(255,255,255,.44) 0%, rgba(255,255,255,.18) 38%,
+      rgba(255,255,255,.10) 60%, rgba(255,255,255,.28) 100%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.06);
+          backdrop-filter: blur(30px) saturate(200%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.98),
+    inset 0 0 0 1px rgba(255,255,255,.26),
+    0 30px 80px -20px rgba(8,12,20,.5),
+    0 8px 24px rgba(8,12,20,.28);
+  overflow: auto;
+  opacity: 0;
+  transform: translateY(10px) scale(.98);
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+.lg-dialog[open]{ opacity: 1; transform: none; }
+@starting-style{
+  .lg-dialog[open]{ opacity: 0; transform: translateY(10px) scale(.98); }
+}
+.lg-dialog::backdrop{
+  background: rgba(8,12,20,.36);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+          backdrop-filter: blur(10px) saturate(120%);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+.lg-dialog[open]::backdrop{ opacity: 1; }
+@starting-style{
+  .lg-dialog[open]::backdrop{ opacity: 0; }
+}
+.lg-dialog__close{
+  position: absolute; top: 14px; right: 14px;
+  width: 32px; height: 32px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(120,130,150,.18); color: var(--text-secondary);
+  font-size: 18px; line-height: 1; cursor: pointer;
+  display: grid; place-items: center;
+}
+.lg-dialog__close:hover{ background: rgba(120,130,150,.3); color: var(--text-primary); }
+.lg-dialog__close:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-theme="dark"] .lg-dialog{
+  border-color: rgba(255,255,255,.18);
+  background: linear-gradient(135deg,
+      rgba(255,255,255,.22) 0%, rgba(255,255,255,.08) 40%,
+      rgba(255,255,255,.04) 62%, rgba(255,255,255,.14) 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.30),
+    inset 0 0 0 1px rgba(255,255,255,.06),
+    0 30px 80px -20px rgba(0,0,0,.72),
+    0 8px 24px rgba(0,0,0,.5);
+}
+
+/* ---------- 4.0-4 绘制层：WebGL / canvas 光学引擎挂载点 ---------- */
+.lg-glass-backdrop{
+  position: absolute;
+  inset: 0;
+  z-index: -1;            /* 元素背景之上、内容之下（.glass/.card 已 isolation:isolate） */
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+.lg-drawn{
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.glass, .card, .lg-dialog{ isolation: isolate; }
+
+/* ---------- 4.0-5 交互玻璃：指针高光 --lg-x/--lg-y + [data-press] ---------- */
+.glass--interactive, .btn--glass, .dock__item{
+  --lg-x: 50%;
+  --lg-y: 0%;
+}
+.glass--interactive::after,
+.btn--glass::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    radial-gradient(240px 180px at var(--lg-x, var(--mx, 50%)) var(--lg-y, var(--my, 0%)),
+      rgba(255,255,255,.55), rgba(255,255,255,0) 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: auto, 180px 180px;
+  opacity: .9;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.btn--glass{ position: relative; overflow: hidden; }
+.btn--glass::after{ opacity: .5; }
+.btn--glass:hover::after{ opacity: .9; }
+/* 按压形变：业务 JS 写 data-press="true"（也可 :active 兜底） */
+[data-press="true"]{
+  transform: scale(var(--lg-press-scale, .97)) !important;
+  transition: transform var(--dur-fast) var(--ease-out) !important;
+}
+.glass--interactive[data-press="true"],
+.card--interactive[data-press="true"]{
+  transform: translateY(-1px) scale(var(--lg-press-scale, .97)) !important;
+}
+@media (prefers-reduced-motion: reduce){
+  [data-press="true"],
+  .glass--interactive[data-press="true"],
+  .card--interactive[data-press="true"]{ transform: none !important; }
+}
+
+/* ---------- 4.0-6 无障碍：reduced-transparency / contrast / forced-colors ---------- */
+@media (prefers-reduced-transparency: reduce){
+  .glass, .card, .btn, .btn--glass, .field__control, .modal, .toast, .seg, .tabs__list, .dock, .lg-dialog,
+  .lg-dialog::backdrop{
+    -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+  }
+  .glass, .card, .btn--glass, .field__control, .toast, .modal, .seg, .tabs__list, .dock, .lg-dialog{
+    background-color: var(--lg-frost-solid, rgba(255,255,255,.92));
+  }
+  [data-theme="dark"] .glass, .dark .glass, .on-dark .glass,
+  [data-theme="dark"] .card, .dark .card,
+  [data-theme="dark"] .modal, .dark .modal,
+  [data-theme="dark"] .lg-dialog, .dark .lg-dialog{ background-color: rgba(28,34,48,.94); }
+}
+@media (prefers-contrast: more){
+  .glass, .card, .btn, .btn--glass, .field__control, .modal, .toast, .seg, .tabs__list, .dock, .lg-dialog{
+    border-color: var(--lg-rim, rgba(255,255,255,.95));
+    box-shadow: inset 0 0 0 var(--lg-edge-width, 2px) rgba(255,255,255,.7), var(--lg-shadow);
+  }
+}
+@media (forced-colors: active){
+  .glass, .card, .btn, .btn--glass, .field__control, .modal, .toast, .seg, .tabs__list, .dock, .lg-dialog{
+    -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+    background: Canvas !important;
+    color: CanvasText;
+    border: 1px solid ButtonBorder;
+    box-shadow: none !important;
+  }
+  .glass::before, .glass::after, .card::before, .card::after,
+  .btn--glass::after{ display: none !important; }
+  .lg-dialog::backdrop{ background: Canvas; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+

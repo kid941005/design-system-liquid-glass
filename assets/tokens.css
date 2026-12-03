@@ -74,3 +74,103 @@
   --lg-blur: 30px; --lg-sat: 205%; --lg-bright: 1.10;
   --lg-shadow: 0 30px 70px -24px rgba(0,0,0,.72), 0 8px 24px rgba(0,0,0,.45);
 }
+
+/* ============================================================
+   Liquid Glass 4.0 — 语义 token 层（低 specificity + 系统主题回退）
+   原则：
+   - 全部用 :where() 包裹 → specificity=0，任何页面自身的 :root 规则都能覆盖，
+     即「低 specificity 语义层」，不破坏既有页面。
+   - 旧变量（--glass-* / --lg-blur / --lg-shadow ...）原样保留，仅新增语义别名与 4.0 光学参数。
+   ============================================================ */
+:where(:root){
+  /* —— 表面 / 材质 —— */
+  --lg-surface:        var(--glass-bg);
+  --lg-surface-strong: var(--glass-bg-strong);
+  --lg-surface-clear:  rgba(255,255,255,.16);
+  --lg-tint:           rgba(255,255,255,.34);
+  --lg-tint-strong:    rgba(255,255,255,.52);
+  --lg-rim:            rgba(255,255,255,.58);
+  --lg-rim-soft:       rgba(255,255,255,.28);
+  --lg-frost:          rgba(255,255,255,.55);
+  --lg-frost-strong:   rgba(255,255,255,.72);
+  --lg-frost-solid:    rgba(255,255,255,.92);
+
+  /* —— 光学参数 —— */
+  --lg-blur-base:      var(--lg-blur, 30px);
+  --lg-blur-soft:      18px;
+  --lg-sat-base:       var(--lg-sat, 200%);
+  --lg-bright-base:    var(--lg-bright, 1.06);
+  --lg-radius:         var(--r-lg, 20px);
+  --lg-bezel-width:    18px;   /* 边缘折射带宽（bezel pull 深度） */
+  --lg-edge-width:     1px;    /* 高光边宽 */
+  --lg-dispersion:     .14;    /* RGB 色散强度 0..1 */
+  --lg-refract-index:  1.5;    /* 折射率（WebGL 引擎用） */
+  --lg-pointer-x:      50%;    /* 指针高光坐标（业务 / optics JS 写入） */
+  --lg-pointer-y:      0%;
+}
+
+/* —— 系统主题回退：未显式声明浅色时，跟随操作系统深色 —— */
+@media (prefers-color-scheme: dark){
+  :where(:root:not([data-theme="light"]):not(.light)){
+    --bg-base: #05070D;
+    --bg-grad: linear-gradient(160deg, #070B14 0%, #0C1220 100%);
+    --glass-bg: rgba(28,34,48,.55);
+    --glass-bg-strong: rgba(40,48,66,.72);
+    --glass-border: rgba(255,255,255,.12);
+    --glass-hi: rgba(255,255,255,.16);
+    --text-primary: #F5F7FB;
+    --text-secondary: rgba(245,247,251,.60);
+    --accent: #409CFF;
+    --lg-blur: 30px; --lg-sat: 205%; --lg-bright: 1.10;
+    --lg-shadow: 0 30px 70px -24px rgba(0,0,0,.72), 0 8px 24px rgba(0,0,0,.45);
+    /* 语义层随系统深色联动 */
+    --lg-surface-clear:  rgba(255,255,255,.08);
+    --lg-tint:           rgba(255,255,255,.17);
+    --lg-tint-strong:    rgba(255,255,255,.24);
+    --lg-rim:            rgba(255,255,255,.17);
+    --lg-rim-soft:       rgba(255,255,255,.08);
+    --lg-frost:          rgba(28,34,48,.55);
+    --lg-frost-strong:   rgba(40,48,66,.72);
+    --lg-frost-solid:    rgba(28,34,48,.94);
+  }
+}
+
+/* —— 降低透明度：厚度↑、清晰度优先（blur 关闭见 components.css） —— */
+@media (prefers-reduced-transparency: reduce){
+  :where(:root){
+    --lg-frost:          rgba(255,255,255,.90);
+    --lg-frost-strong:   rgba(255,255,255,.96);
+    --lg-frost-solid:    rgba(255,255,255,.98);
+    --lg-tint:           rgba(255,255,255,.14);
+    --lg-tint-strong:    rgba(255,255,255,.10);
+  }
+}
+
+/* —— 高对比：加深描边 / 边缘光 —— */
+@media (prefers-contrast: more){
+  :where(:root){
+    --lg-rim:        rgba(255,255,255,.95);
+    --lg-rim-soft:   rgba(255,255,255,.55);
+    --glass-border:  rgba(255,255,255,.9);
+    --lg-edge-width: 2px;
+  }
+}
+
+/* —— 强制颜色（Windows 高对比等）：改用系统色板 —— */
+@media (forced-colors: active){
+  :where(:root){
+    --lg-surface:        Canvas;
+    --lg-surface-strong: Canvas;
+    --lg-surface-clear:  Canvas;
+    --lg-tint:           Canvas;
+    --lg-tint-strong:    Canvas;
+    --lg-rim:            ButtonBorder;
+    --lg-rim-soft:       ButtonBorder;
+    --lg-frost:          Canvas;
+    --lg-frost-strong:   Canvas;
+    --lg-frost-solid:    Canvas;
+    --glass-border:      ButtonBorder;
+    --lg-blur-base:      0px;
+  }
+}
+

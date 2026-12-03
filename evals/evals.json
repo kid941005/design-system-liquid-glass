@@ -1,0 +1,92 @@
+{
+  "version": "4.0.0",
+  "skill": "design-system-liquid-glass",
+  "description": "Executable evals for the Liquid Glass 4.0 design skill. Each eval gives a user prompt, the expected deliverable, and checkable expectations.",
+  "evals": [
+    {
+      "id": "hero-page",
+      "name": "产品落地页 Hero（真折射 + 镜面高光）",
+      "prompt": "用这套 Liquid Glass 设计系统做一个产品落地页首屏（hero）：左侧大标题 + 说明 + 两个 CTA，右侧一个玻璃卡片展示产品截图。要求一眼能看出真折射和镜面高光。只给前端代码（React + 原生 CSS 变量）。",
+      "expected_output": "一个 React 组件：根节点渲染 <GlassDefs/>；:root 设 --lg-refract/--lg-refract-soft；彩色渐变或光斑背景；右侧用 <Glass variant=\"regular\"> 玻璃卡片；两个 <Button>（primary + glass）；说明 computed backdrop-filter 为 url(#lg-distort)。",
+      "expectations": [
+        "根节点渲染了一次 <GlassDefs/>（或内联 lg-distort / lg-distort-soft 两个 SVG filter defs）",
+        ":root 设置了 --lg-refract: url(#lg-distort) 与 --lg-refract-soft: url(#lg-distort-soft)",
+        "页面背景为彩色渐变/光斑，至少 2 个彩色光斑，玻璃卡片背后有内容可折射（非纯白/纯灰底）",
+        "玻璃卡片用 .glass / <Glass variant=\"regular\"> 声明，而不是手写 rgba+backdrop-filter: blur 组合",
+        "未注入 defs 时退回 blur 降级；注入后玻璃 computed backdrop-filter 为 url(...) 而不是 blur(...)",
+        "两个 CTA 使用 Button（variant=primary / variant=glass），并提供 hover / active / focus-visible 三态",
+        "标题、正文、按钮在浅色与暗色下都保持可读（不出现灰白塑料片）"
+      ]
+    },
+    {
+      "id": "settings-panel",
+      "name": "设置面板（Switch / Segmented / Input）",
+      "prompt": "做一个设置面板：若干 Switch 开关、一个 SegmentedControl 选择主题（浅色 / 深色 / 跟随系统）、两个 Input（其中一个密码框带显示切换和清除）。要求暗色跟随系统。",
+      "expected_output": "React 设置面板：Switch 受控 checked + onCheckedChange；SegmentedControl 用 items + value + onValueChange 并有 aria-label；Input 传 allowClear、type=password，尺寸 sm/md/lg 之一；暗色用语义 token + prefers-color-scheme；面板是一个玻璃表面，内部控件不再各套一层玻璃。",
+      "expectations": [
+        "Switch 使用受控 checked 或 defaultChecked + onCheckedChange（保留 onChange 兼容），并有 aria-label",
+        "SegmentedControl 使用 items + value + onValueChange（或 options/onChange 兼容），带 aria-label",
+        "Input 尺寸为 sm/md/lg 之一；密码框有显示/隐藏切换（aria-pressed + aria-label）和清除按钮",
+        "暗色跟随系统：用 [data-theme] / @media (prefers-color-scheme: dark) 的语义 token，而不是硬编码颜色",
+        "设置面板本身是一个 .glass/.card 玻璃表面，内部控件不再各自套一层 .glass（避免嵌套死白）",
+        "颜色/圆角/尺寸全部引用语义变量（--lg-surface / --lg-tint / --lg-radius / --text-primary 等），无硬编码魔法值"
+      ]
+    },
+    {
+      "id": "delete-dialog",
+      "name": "删除确认 Dialog（原生 dialog + 焦点管理）",
+      "prompt": "实现一个删除项目的确认 Dialog：原生 <dialog> 模态，带 title、description、取消/删除按钮，Esc 关闭，打开时焦点进入 dialog，关闭后焦点还原。删除按钮使用 destructive 语义。",
+      "expected_output": "用 Dialog 组件（内部为原生 <dialog class=\"lg-dialog\"> + showModal()），::backdrop 遮罩，打开焦点入框、Esc/取消关闭、关闭还原焦点；删除按钮用 destructive 样式。",
+      "expectations": [
+        "使用原生 <dialog> 元素（class lg-dialog）并通过 showModal() 打开，而不是 div 假模态",
+        "dialog 有 aria-labelledby 指向 title、aria-describedby 指向 description",
+        "Esc 键和取消按钮都能关闭，关闭后焦点返回到触发按钮",
+        "打开时焦点进入 dialog 内首个可聚焦元素（data-autofocus 或 autofocus）",
+        "删除按钮使用 destructive 语义 token（--danger），不是写死红色",
+        "有 ::backdrop 遮罩，遮罩下仍能感知玻璃观感与层次"
+      ]
+    },
+    {
+      "id": "dashboard-dock",
+      "name": "后台 Dashboard（玻璃侧栏 + Dock）",
+      "prompt": "做一个后台 dashboard：左侧玻璃侧栏导航（可切换 section），顶部玻璃 toolbar，主区统计卡 + 列表，底部固定 Dock 导航（5 项，点击平滑滚动并高亮当前 section）。",
+      "expected_output": "玻璃 sidebar + toolbar + Card 统计卡 + Dock（items 数据驱动、current、onSelect），点击 Dock 平滑滚动并同步 aria-current。",
+      "expectations": [
+        "侧栏与顶部 toolbar 都是玻璃表面（.glass/.glass--regular），颜色用语义 token",
+        "Dock 用 items 数据驱动（每项 key/icon/label）+ current + onSelect，而不是硬编码若干按钮",
+        "点击 Dock 项 scrollIntoView 平滑滚动，并把 aria-current 同步到当前 section",
+        "统计卡使用 Card，数字用 display / 标题层级 token",
+        "侧栏、主区、Dock 的玻璃背后有彩色/图像背景，不是纯色底",
+        "≤768px 时侧栏变横向导航或折叠，页面无横向溢出"
+      ]
+    },
+    {
+      "id": "glass-over-image",
+      "name": "照片背景上的玻璃（Glass over image + CORS）",
+      "prompt": "在一张全屏照片背景上放一块玻璃卡片展示文字（标题 + 段落 + 一个按钮）。照片是远程 https 图片。要让玻璃真折射/模糊照片。",
+      "expected_output": "全屏 <img>/background-image 照片 + 叠加玻璃卡片 + 可读性 scrim；对跨域图片采样给出 CORS 说明并在失败时降级。",
+      "expectations": [
+        "页面背景是一张铺满视口的照片（<img> 或 background-image），玻璃卡片叠在其上",
+        "玻璃卡片有足够对比度：文字可读（必要时加 scrim / 暗化渐变），不是白字白底",
+        "使用 .glass 玻璃（variant regular），并声明 --lg-refract 走真折射或 blur 降级",
+        "若用 WebGL / drawn 光学引擎采样跨域图片，文档/代码说明该图片需 CORS 头或同源，否则 canvas 被污染而降级 frost",
+        "照片加载失败时仍有彩色兜底背景，不会塌成白屏",
+        "移动端玻璃卡片不溢出，标题不断裂"
+      ]
+    },
+    {
+      "id": "mobile-layout",
+      "name": "移动端 390px 布局（固定 Dock）",
+      "prompt": "把这套玻璃系统做成移动端（390px）页面：顶部玻璃 header、内容卡片、底部固定 Dock（约 248px 宽，不能遮挡主操作）。要求无横向溢出。",
+      "expected_output": "390px 布局：玻璃 header、单列玻璃卡片、底部约 248px 居中固定 Dock，使用 safe-area 内边距，无横向滚动，尊重 reduced-motion。",
+      "expectations": [
+        "390px 宽下 document.documentElement.scrollWidth === innerWidth，无横向滚动",
+        "Dock 宽度约 248px、底部居中固定，并用 env(safe-area-inset-bottom) 预留安全区",
+        "顶部玻璃 header 使用 backdrop-filter，滚动时内容从其下方通过",
+        "玻璃卡片单列堆叠，触控目标高度 ≥44px",
+        "尊重 prefers-reduced-motion：关闭位移/动画，平滑滚动改 auto",
+        "浅色与暗色两套下文字与玻璃都可读，不出现灰白塑料片"
+      ]
+    }
+  ]
+}

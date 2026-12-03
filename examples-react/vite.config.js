@@ -9,7 +9,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: "index.html",
-        pilot: "pilot.html"
+        pilot: "pilot.html",
+        docs: "docs.html"
       }
     }
   }
